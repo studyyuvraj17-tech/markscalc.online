@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAS Pre Marks Calculator 2026 | markscalc.online</title>
+  <meta name="description" content="Calculate your RPSC RAS Prelims marks with the 2026 marking scheme. Enter correct, wrong and fully unmarked questions to get your score, accuracy and OMR status instantly.">
+  <meta name="keywords" content="RAS Pre marks calculator, RPSC RAS Prelims score calculator, RAS 2026 negative marking calculator">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="canonical" href="https://markscalc.online/ras-pre-marks-calculator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Inter, system-ui, sans-serif; }
+    input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+    input[type=number]{-moz-appearance:textfield}
+    .number-input { width:100%; border:1px solid #cbd5e1; border-radius:14px; padding:13px 14px; font-size:20px; font-weight:700; color:#0f172a; outline:none; }
+    .number-input:focus { border-color:#6366f1; box-shadow:0 0 0 3px #6366f122; }
+    .stat { border:1px solid #e2e8f0; border-radius:16px; padding:14px; background:white; }
+    button:focus-visible,a:focus-visible { outline:3px solid #a5b4fc; outline-offset:3px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
+      <a href="/" class="text-lg font-extrabold tracking-tight text-slate-900">marks<span class="text-indigo-600">calc</span><span class="font-semibold text-slate-400">.online</span></a>
+      <a href="/" class="rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">← All calculators</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:py-12">
+    <section class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white px-3 py-1 text-xs font-bold text-indigo-700">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span> RPSC RAS PRELIMS · 2026 SCHEME
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">RAS Pre Marks Calculator</h1>
+      <p class="mt-3 text-base leading-7 text-slate-600 sm:text-lg">Find your estimated score instantly. Enter the number of correct, wrong and completely unmarked questions.</p>
+    </section>
+
+    <section class="mt-8 grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
+      <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="text-xl font-bold text-slate-900">Enter your response count</h2>
+          <span class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">150 Questions</span>
+        </div>
+        <p class="mt-1 text-sm text-slate-500">Use the final answer key or your own answer assessment.</p>
+
+        <div class="mt-6 space-y-5">
+          <label class="block">
+            <span class="mb-2 flex items-center justify-between text-sm font-semibold text-slate-700"><span>Correct answers</span><span class="text-emerald-600">+1⅓ marks each</span></span>
+            <input id="correct" class="number-input" type="number" min="0" max="150" value="0" inputmode="numeric">
+          </label>
+          <label class="block">
+            <span class="mb-2 flex items-center justify-between text-sm font-semibold text-slate-700"><span>Wrong answers</span><span class="text-rose-600">−4/9 mark each</span></span>
+            <input id="wrong" class="number-input" type="number" min="0" max="150" value="0" inputmode="numeric">
+          </label>
+          <label class="block">
+            <span class="mb-2 flex items-center justify-between text-sm font-semibold text-slate-700"><span>Completely unmarked questions</span><span class="text-rose-600">−4/9 mark each</span></span>
+            <input id="blank" class="number-input" type="number" min="0" max="150" value="0" inputmode="numeric">
+            <span class="mt-1.5 block text-xs leading-5 text-slate-500">Count only questions where you left all five OMR circles blank. If you marked option 5 (Question not attempted), do not count it here.</span>
+          </label>
+        </div>
+
+        <div id="validation" class="mt-4 hidden rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm font-medium text-amber-800" role="alert"></div>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button id="calculate" class="flex-1 rounded-xl bg-indigo-600 px-5 py-3.5 font-bold text-white shadow-sm transition hover:bg-indigo-700">Calculate my marks</button>
+          <button id="reset" class="rounded-xl border border-slate-200 px-5 py-3.5 font-semibold text-slate-600 transition hover:bg-slate-50">Reset</button>
+        </div>
+        <p class="mt-4 text-xs text-slate-400">The calculator updates automatically when you change a value.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="rounded-3xl bg-slate-900 p-6 text-white shadow-sm sm:p-7">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-slate-300">Your estimated score</span>
+            <span id="score-status" class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-slate-200">Awaiting inputs</span>
+          </div>
+          <div class="mt-4 flex items-end gap-2">
+            <span id="score" class="text-5xl font-extrabold tracking-tight sm:text-6xl">0.00</span>
+            <span class="pb-1.5 text-lg text-slate-400">/ 200</span>
+          </div>
+          <div class="mt-4 h-2 overflow-hidden rounded-full bg-white/10"><div id="score-bar" class="h-full rounded-full bg-indigo-400 transition-all" style="width:0%"></div></div>
+          <div class="mt-2 flex justify-between text-xs text-slate-400"><span>0 marks</span><span id="score-percent">0.00% of total marks</span><span>200 marks</span></div>
+          <button id="copy" class="mt-6 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/15">Copy scorecard</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="stat"><p class="text-xs font-semibold text-slate-500">Positive marks</p><p id="positive" class="mt-1 text-2xl font-extrabold text-emerald-600">+0.00</p></div>
+          <div class="stat"><p class="text-xs font-semibold text-slate-500">Total deductions</p><p id="negative" class="mt-1 text-2xl font-extrabold text-rose-600">−0.00</p></div>
+          <div class="stat"><p class="text-xs font-semibold text-slate-500">Attempted</p><p id="attempted" class="mt-1 text-2xl font-extrabold text-slate-900">0 / 150</p></div>
+          <div class="stat"><p class="text-xs font-semibold text-slate-500">Accuracy</p><p id="accuracy" class="mt-1 text-2xl font-extrabold text-slate-900">0.00%</p></div>
+        </div>
+
+        <div id="omr-alert" class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+          <p class="font-bold text-emerald-800">OMR status: Within limit</p>
+          <p id="omr-detail" class="mt-1 text-sm leading-6 text-emerald-700">You have not entered any completely unmarked questions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-8 rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
+      <h2 class="text-xl font-bold text-slate-900">RAS Prelims marking scheme</h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-2xl bg-slate-50 p-4"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total questions</p><p class="mt-1 text-2xl font-extrabold text-slate-900">150</p></div>
+        <div class="rounded-2xl bg-slate-50 p-4"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Maximum marks</p><p class="mt-1 text-2xl font-extrabold text-slate-900">200</p></div>
+        <div class="rounded-2xl bg-slate-50 p-4"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Duration</p><p class="mt-1 text-2xl font-extrabold text-slate-900">3 hours</p></div>
+      </div>
+      <div class="mt-5 overflow-x-auto">
+        <table class="w-full min-w-[480px] text-left text-sm">
+          <thead><tr class="border-b border-slate-200 text-slate-500"><th class="py-3 pr-4 font-semibold">Response</th><th class="py-3 pr-4 font-semibold">Marks</th><th class="py-3 font-semibold">How to count</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="py-3 pr-4 font-semibold text-emerald-700">Correct answer</td><td class="py-3 pr-4">+4/3 (1.3333)</td><td class="py-3">One correct option</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-rose-700">Wrong answer</td><td class="py-3 pr-4">−4/9 (0.4444)</td><td class="py-3">Incorrect or multiple options marked</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-rose-700">No circle darkened</td><td class="py-3 pr-4">−4/9 (0.4444)</td><td class="py-3">All five OMR circles left blank</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-slate-700">Option 5 marked</td><td class="py-3 pr-4">0</td><td class="py-3">Question intentionally not attempted</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-5 rounded-2xl border border-indigo-100 bg-indigo-50 p-4">
+        <p class="font-bold text-indigo-900">Score formula</p>
+        <p class="mt-1 text-sm leading-6 text-indigo-800">Net score = (Correct × 4/3) − (Wrong × 4/9) − (Completely unmarked × 4/9)</p>
+      </div>
+      <p class="mt-4 text-sm leading-6 text-slate-600">Important OMR rule: selecting option 5 is mandatory when you do not want to attempt a question. Leaving all five circles blank attracts a deduction. If more than 10% of the questions (more than 15 out of 150) are left completely unmarked, the candidate is liable to disqualification under the examination instructions.</p>
+    </section>
+
+    <section class="mt-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
+      <h2 class="text-xl font-bold text-slate-900">Frequently asked questions</h2>
+      <div class="mt-4 space-y-4 text-sm leading-6">
+        <div><h3 class="font-bold text-slate-800">How many marks is each RAS Prelims question worth?</h3><p class="mt-1 text-slate-600">Each question carries 200 ÷ 150 = 4/3 marks (approximately 1.3333).</p></div>
+        <div><h3 class="font-bold text-slate-800">How much is deducted for a wrong answer?</h3><p class="mt-1 text-slate-600">One-third of the question's marks is deducted: 4/9 mark (approximately 0.4444).</p></div>
+        <div><h3 class="font-bold text-slate-800">Is there a penalty for an unattempted question?</h3><p class="mt-1 text-slate-600">Mark option 5 to indicate that you are not attempting the question. The deduction applies when none of the five circles is darkened.</p></div>
+        <div><h3 class="font-bold text-slate-800">When does the OMR blank rule lead to disqualification?</h3><p class="mt-1 text-slate-600">When more than 10% of the questions are left without darkening any option. For a 150-question paper, that means 16 or more fully blank questions.</p></div>
+      </div>
+    </section>
+
+    <p class="mx-auto mt-6 max-w-3xl text-center text-xs leading-5 text-slate-400">This is an estimate based on the published RPSC RAS Prelims 2026 scheme and OMR instructions. Always verify the latest official notification, question-paper instructions and final answer key.</p>
+  </main>
+
+  <footer class="mt-10 border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-6 text-center text-xs text-slate-500 sm:flex-row sm:justify-between"><span>© <span id="year"></span> markscalc.online</span><a class="font-semibold text-indigo-600 hover:text-indigo-700" href="/">Back to all exam calculators</a></div>
+  </footer>
+
+  <script>
+    const fields = ["correct", "wrong", "blank"];
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => n.toFixed(2);
+    function calculate() {
+      const values = Object.fromEntries(fields.map((key) => [key, Math.max(0, Math.floor(Number($(key).value) || 0))]));
+      fields.forEach((key) => { $(key).value = values[key]; });
+      const total = values.correct + values.wrong + values.blank;
+      const validation = $("validation");
+      if (total > 150) {
+        validation.textContent = "The total of correct, wrong and completely unmarked questions cannot exceed 150. Please correct your entries.";
+        validation.classList.remove("hidden");
+        $("score-status").textContent = "Check entries";
+        return;
+      }
+      validation.classList.add("hidden");
+      const positive = values.correct * (4 / 3);
+      const deductions = (values.wrong + values.blank) * (4 / 9);
+      const score = positive - deductions;
+      const attempted = values.correct + values.wrong;
+      const accuracy = attempted ? (values.correct / attempted) * 100 : 0;
+      const percent = (score / 200) * 100;
+      const unattemptedWithOption5 = 150 - total;
+      $("score").textContent = fmt(score);
+      $("score").classList.toggle("text-rose-300", score < 0);
+      $("score-percent").textContent = fmt(percent) + "% of total marks";
+      $("score-bar").style.width = Math.max(0, Math.min(100, percent)) + "%";
+      $("positive").textContent = "+" + fmt(positive);
+      $("negative").textContent = "−" + fmt(deductions);
+      $("attempted").textContent = attempted + " / 150";
+      $("accuracy").textContent = fmt(accuracy) + "%";
+      $("score-status").textContent = total === 0 ? "Awaiting inputs" : "Calculated";
+      const alert = $("omr-alert");
+      const detail = $("omr-detail");
+      if (values.blank > 15) {
+        alert.className = "rounded-2xl border border-rose-200 bg-rose-50 p-4";
+        alert.querySelector("p").textContent = "OMR status: Disqualification threshold exceeded";
+        alert.querySelector("p").className = "font-bold text-rose-800";
+        detail.className = "mt-1 text-sm leading-6 text-rose-700";
+        detail.textContent = values.blank + " questions are completely unmarked. More than 15 blank questions (10% of 150) crosses the stated threshold.";
+      } else {
+        alert.className = "rounded-2xl border border-emerald-200 bg-emerald-50 p-4";
+        alert.querySelector("p").textContent = "OMR status: Within limit";
+        alert.querySelector("p").className = "font-bold text-emerald-800";
+        detail.className = "mt-1 text-sm leading-6 text-emerald-700";
+        detail.textContent = values.blank + " completely unmarked questions. " + unattemptedWithOption5 + " questions are counted as not attempted with option 5 / otherwise unmarked in this calculator.";
+      }
+      window.currentScorecard = { ...values, positive, deductions, score, attempted, accuracy };
+    }
+    fields.forEach((key) => $(key).addEventListener("input", calculate));
+    $("calculate").addEventListener("click", calculate);
+    $("reset").addEventListener("click", () => { fields.forEach((key) => { $(key).value = 0; }); calculate(); });
+    $("copy").addEventListener("click", async () => {
+      calculate();
+      const s = window.currentScorecard;
+      const summary = "RAS Prelims Scorecard\nCorrect: " + s.correct + "\nWrong: " + s.wrong + "\nCompletely unmarked: " + s.blank + "\nPositive marks: +" + fmt(s.positive) + "\nDeductions: -" + fmt(s.deductions) + "\nEstimated score: " + fmt(s.score) + " / 200\nAccuracy: " + fmt(s.accuracy) + "%\nhttps://markscalc.online/ras-pre-marks-calculator.html";
+      try {
+        await navigator.clipboard.writeText(summary);
+        $("copy").textContent = "Scorecard copied!";
+        setTimeout(() => { $("copy").textContent = "Copy scorecard"; }, 1800);
+      } catch {
+        $("copy").textContent = "Copy not available in this browser";
+      }
+    });
+    $("year").textContent = new Date().getFullYear();
+    calculate();
+  </script>
+</body>
+</html>
