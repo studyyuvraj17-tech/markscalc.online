@@ -1607,7 +1607,7 @@
 
         // Initialize default RAS Prelims state on page load
         window.addEventListener('DOMContentLoaded', () => {
-            selectPreset('ras_prelims');
+            selectPreset(new URLSearchParams(location.search).get('exam') === 'custom' ? 'custom' : 'ras_prelims');
         });
     </script>
 </body>
