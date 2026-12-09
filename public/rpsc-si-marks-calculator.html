@@ -127,6 +127,96 @@
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="/" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center text-white shadow-sm group-hover:shadow transition-all">
+                    <!-- Calculator + Academic Cap Badge Icon -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+                        marks<span class="text-indigo-600">calc</span><span class="text-slate-400 font-semibold">.online</span>
+                    </span>
+                    <span class="text-[10px] font-medium text-slate-500 tracking-wide uppercase mt-0.5">Exam Score Engine</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#calculator" class="hover:text-indigo-600 transition-colors">Calculator</a>
+                <div class="relative group">
+                    <a href="/#exam-directory" class="inline-flex items-center gap-1 hover:text-indigo-600 transition-colors py-2">
+                        <span>Exam Calculators</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    <!-- Quick Dropdown -->
+                    <div class="absolute left-0 mt-0 w-60 rounded-2xl bg-white shadow-xl border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150">
+                        <a href="/ras-pre-marks-calculator.html" class="w-full text-left px-4 py-2.5 text-sm hover:bg-indigo-50 flex items-center justify-between text-slate-700 font-medium">
+                            <span>RAS Prelims (RPSC)</span>
+                            
+                        </a>
+                        <a href="/rpsc-si-marks-calculator.html" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600">
+                            <span>RPSC SI (Per Paper)</span>
+                            
+                        </a>
+                        <a href="/rajasthan-cet-graduation-marks-calculator.html" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600">
+                            <span>Rajasthan CET (Graduation)</span>
+                            
+                        </a>
+<a href="/rajasthan-cet-12th-level-marks-calculator.html" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600"><span>Rajasthan CET (12th Level)</span></a>
+                        <a href="/upsc-prelims-marks-calculator.html" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600">
+                            <span>UPSC CSE Prelims GS-I</span>
+                            
+                        </a>
+                        <a href="/ssc-cgl-marks-calculator.html" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600">
+                            <span>SSC CGL Tier-1</span>
+                            
+                        </a>
+                        <a href="/reet-marks-calculator.html" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600">
+                            <span>REET (Eligibility)</span>
+                            
+                        </a>
+                        <div class="border-t border-slate-100 my-1"></div>
+                        <a href="/?exam=custom#calculator" class="w-full text-left px-4 py-2 text-xs font-semibold text-indigo-600 hover:bg-indigo-50">
+                            + Custom Marking Scheme
+                        </a>
+                    </div>
+                </div>
+                <a href="/#marking-scheme" class="hover:text-indigo-600 transition-colors">RAS Formula</a>
+                <a href="/#exam-comparison" class="hover:text-indigo-600 transition-colors">Comparison</a>
+                <a href="#exam-guide" class="hover:text-indigo-600 transition-colors">FAQ</a>
+                <a href="/ras-pre-marks-calculator.html" class="hover:text-indigo-600 transition-colors">RAS Pre Calculator</a>
+            </nav>
+
+            <!-- Quick Exam Jump & Mobile Menu Toggle -->
+            <div class="flex items-center gap-2">
+                <div class="hidden sm:flex items-center relative">
+                    <select aria-label="Quick switch exam" id="nav-exam-select" onchange="if(this.value) location.href=this.value"
+                        class="appearance-none pl-3 pr-8 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-semibold border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer transition-colors"><option value="/ras-pre-marks-calculator.html">RAS Prelims (RPSC)</option><option value="/rpsc-si-marks-calculator.html" selected>RPSC SI (Per Paper)</option><option value="/rajasthan-cet-graduation-marks-calculator.html">CET Graduation</option><option value="/rajasthan-cet-12th-level-marks-calculator.html">CET 12th Level</option><option value="/upsc-prelims-marks-calculator.html">UPSC CSE GS-I</option><option value="/ssc-cgl-marks-calculator.html">SSC CGL Tier-1</option><option value="/reet-marks-calculator.html">REET Eligibility</option></select>
+                    <svg class="w-3.5 h-3.5 text-slate-500 absolute right-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <label for="mobile-exam-select" class="block px-3 pt-2 text-xs font-bold uppercase tracking-wider text-slate-500">Switch exam calculator</label>
+            <select id="mobile-exam-select" aria-label="Switch exam calculator" onchange="if(this.value) location.href=this.value" class="w-full px-3 py-2.5 mb-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="/ras-pre-marks-calculator.html">RAS Prelims (RPSC)</option><option value="/rpsc-si-marks-calculator.html" selected>RPSC SI (Per Paper)</option><option value="/rajasthan-cet-graduation-marks-calculator.html">CET Graduation</option><option value="/rajasthan-cet-12th-level-marks-calculator.html">CET 12th Level</option><option value="/upsc-prelims-marks-calculator.html">UPSC CSE GS-I</option><option value="/ssc-cgl-marks-calculator.html">SSC CGL Tier-1</option><option value="/reet-marks-calculator.html">REET Eligibility</option></select>
+            <a href="#calculator" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Score Calculator</a>
+            <a href="/#exam-directory" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">All Exam Presets</a>
+            <a href="/#marking-scheme" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">RAS Formula &amp; Rules</a>
+            <a href="/#exam-comparison" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Exam Comparison</a>
+            <a href="#exam-guide" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">FAQ</a>
+            <a href="/ras-pre-marks-calculator.html" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">RAS Pre Calculator</a>
+        </div>
+    </header>
 
     <!-- Toast Notification Banner (Replaces alert() for clean UX) -->
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
