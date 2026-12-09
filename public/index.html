@@ -79,6 +79,7 @@
             #calculator h1 { font-size: clamp(1.55rem, 7vw, 2rem); line-height: 1.16; }
             #calculator .inline-flex.items-center.gap-2.px-3.py-1 { max-width: 100%; white-space: normal; text-align: left; }
             #calculator .bg-white.rounded-3xl { border-radius: 1.25rem; }
+            #calculator .grid.grid-cols-1 > div { min-width: 0; }
             #calculator .lg\\:col-span-7,
             #calculator .lg\\:col-span-5 { min-width: 0; padding: 1rem; }
             #calculator #exam-title { font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
@@ -97,8 +98,8 @@
             #calculator #validation-warning { align-items: flex-start; }
             #calculator .flex.items-center.gap-3 > input[type="number"] { min-width: 0; }
             #calculator button { touch-action: manipulation; }
-            #calculator #calculate-button,
-            #calculator #reset-button { min-height: 48px; }
+            #calculator button[onclick^="calculateAndHighlight"],
+            #calculator button[onclick^="resetCalculator"] { min-height: 48px; }
             #exam-directory, #marking-scheme, #exam-comparison, #faq { padding-top: 2.75rem; padding-bottom: 2.75rem; }
             #exam-directory h2, #marking-scheme h2,
             #exam-comparison h2, #faq h2 { font-size: 1.55rem; line-height: 1.25; }
