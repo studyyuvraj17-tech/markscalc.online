@@ -484,112 +484,31 @@
         </section>
 
         <!-- Exam Directory Section -->
-        <section id="exam-directory" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200/70">
-            <div class="max-w-6xl mx-auto">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Supported Exam Engines</span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Select Your Competitive Exam</h2>
-                        <p class="text-slate-600 text-sm sm:text-base mt-1">Pre-configured with official question counts, positive marks, and negative marking ratios.</p>
-                    </div>
-                    <button type="button" onclick="selectPreset('custom'); scrollToCalc();" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-sm font-semibold transition-colors">
-                        + Create Custom Exam Rule
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- Card 1: RAS Prelims (Featured Active) -->
-                    <div onclick="selectPreset('ras_prelims'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-indigo-50/50 border-2 border-indigo-600 shadow-sm hover:shadow-md transition-all relative">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider">Active / Featured</span>
-                            <span class="text-xs font-semibold text-indigo-700">RPSC</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">RAS Prelims (GK &amp; GS)</h3>
-                        <p class="text-xs text-slate-600 mt-1">Rajasthan State &amp; Subordinate Services Combined Competitive Exam</p>
-                        <div class="mt-4 pt-4 border-t border-indigo-100 grid grid-cols-3 gap-2 text-xs">
-                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">150 Qs</strong></div>
-                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+4/3 (1.33)</strong></div>
-                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-rose-600">-4/9 (-0.44)</strong></div>
-                        </div>
-                    </div>
-
-                    <!-- Card 2: RPSC SI -->
-                    <div onclick="selectPreset('rpsc_si'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs hover:shadow-md transition-all">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Ready Preset</span>
-                            <span class="text-xs font-semibold text-slate-500">RPSC</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">RPSC Sub-Inspector (Paper I &amp; II)</h3>
-                        <p class="text-xs text-slate-600 mt-1">Paper-I (General Hindi) &amp; Paper-II (GK &amp; General Science)</p>
-                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs">
-                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">100 Qs</strong></div>
-                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+2.00</strong></div>
-                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-rose-600">-0.67 (1/3)</strong></div>
-                        </div>
-                    </div>
-
-                    <!-- Card 3: Rajasthan CET -->
-                    <div onclick="selectPreset('raj_cet'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs hover:shadow-md transition-all">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Ready Preset</span>
-                            <span class="text-xs font-semibold text-slate-500">RSSB</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Rajasthan CET (Grad / 12th)</h3>
-                        <p class="text-xs text-slate-600 mt-1">Common Eligibility Test (Graduation &amp; Senior Secondary Level)</p>
-                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs">
-                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">150 Qs</strong></div>
-                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+2.00</strong></div>
-                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-slate-600">0 (No Neg)</strong></div>
-                        </div>
-                    </div>
-
-                    <!-- Card 4: UPSC CSE Prelims -->
-                    <div onclick="selectPreset('upsc_gs1'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs hover:shadow-md transition-all">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Ready Preset</span>
-                            <span class="text-xs font-semibold text-slate-500">UPSC</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">UPSC CSE Prelims GS-I</h3>
-                        <p class="text-xs text-slate-600 mt-1">Civil Services Preliminary General Studies Paper-I</p>
-                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs">
-                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">100 Qs</strong></div>
-                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+2.00</strong></div>
-                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-rose-600">-0.67 (1/3)</strong></div>
-                        </div>
-                    </div>
-
-                    <!-- Card 5: SSC CGL Tier-1 -->
-                    <div onclick="selectPreset('ssc_cgl'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs hover:shadow-md transition-all">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Ready Preset</span>
-                            <span class="text-xs font-semibold text-slate-500">SSC</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">SSC CGL Tier-1</h3>
-                        <p class="text-xs text-slate-600 mt-1">Combined Graduate Level Tier-1 Objective Examination</p>
-                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs">
-                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">100 Qs</strong></div>
-                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+2.00</strong></div>
-                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-rose-600">-0.50 (1/4)</strong></div>
-                        </div>
-                    </div>
-
-                    <!-- Card 6: REET & Custom -->
-                    <div onclick="selectPreset('reet_level'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs hover:shadow-md transition-all">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Ready Preset</span>
-                            <span class="text-xs font-semibold text-slate-500">RBSE</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">REET (Level 1 &amp; Level 2)</h3>
-                        <p class="text-xs text-slate-600 mt-1">Rajasthan Eligibility Examination for Teachers</p>
-                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs">
-                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">150 Qs</strong></div>
-                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+1.00</strong></div>
-                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-slate-600">0 (No Neg)</strong></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <section id="ras-guide" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200">
+<div class="max-w-5xl mx-auto text-slate-700 leading-relaxed">
+<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">RAS Prelims Exam Guide: Pattern, Syllabus and Score Analysis</h2>
+<p class="mb-4">The Rajasthan State and Subordinate Services Combined Competitive Examination, commonly called RAS, is conducted by the Rajasthan Public Service Commission (RPSC). The preliminary examination screens candidates for the mains examination. Prelims marks do not contribute to the final merit ranking of candidates who qualify for mains. This guide uses the published 2024 examination scheme as its reference; always check the notification for your own recruitment cycle.</p>
+<nav aria-label="Page contents" class="flex flex-wrap gap-4 text-indigo-700 font-semibold text-sm p-4 bg-indigo-50 rounded-xl mb-8"><a href="/">Home</a><a href="#calculator">Calculator</a><a href="#ras-syllabus">Syllabus</a><a href="#score-examples">Worked examples</a><a href="#marking-scheme">Marking rules</a><a href="#faq">FAQs</a></nav>
+<h3 class="text-xl font-bold text-slate-900 mt-8 mb-3">RAS Prelims exam pattern</h3>
+<p class="mb-4">The paper tests general knowledge and general science at degree level. It contains 150 equally weighted objective questions, with a maximum of 200 marks and a duration of three hours. This gives an average of 72 seconds per question, including time for reviewing and filling the answer sheet. A wrong response costs one-third of the marks allocated to that question.</p>
+<h3 id="ras-syllabus" class="text-xl font-bold text-slate-900 mt-8 mb-3">What to study for RAS Prelims</h3>
+<div class="grid sm:grid-cols-2 gap-4">
+<div class="p-5 rounded-2xl border border-slate-200 bg-slate-50"><h4 class="font-bold text-slate-900 mb-2">Rajasthan history and culture</h4><p class="text-sm">Study major dynasties, integration of Rajasthan, freedom movements, folk traditions, literature, architecture and heritage. Build a timeline and practise matching monuments with their locations.</p></div><div class="p-5 rounded-2xl border border-slate-200 bg-slate-50"><h4 class="font-bold text-slate-900 mb-2">Indian history</h4><p class="text-sm">Cover ancient, medieval and modern India, with particular attention to the freedom struggle. Revise chronology alongside the causes and consequences of major events.</p></div><div class="p-5 rounded-2xl border border-slate-200 bg-slate-50"><h4 class="font-bold text-slate-900 mb-2">Geography</h4><p class="text-sm">Study India, the world and Rajasthan, including rivers, climate, soils, resources and population. Use blank maps to test locations rather than relying on lists alone.</p></div><div class="p-5 rounded-2xl border border-slate-200 bg-slate-50"><h4 class="font-bold text-slate-900 mb-2">Polity and administration</h4><p class="text-sm">Revise the Constitution, Parliament, judiciary, state government, local bodies and Rajasthan administration. Compare institutions by appointment, powers and accountability.</p></div><div class="p-5 rounded-2xl border border-slate-200 bg-slate-50"><h4 class="font-bold text-slate-900 mb-2">Economy</h4><p class="text-sm">Understand inflation, banking, public finance, agriculture and development. Read Rajasthan budget and economic review documents for state-specific figures, noting the financial year.</p></div><div class="p-5 rounded-2xl border border-slate-200 bg-slate-50"><h4 class="font-bold text-slate-900 mb-2">Science and technology</h4><p class="text-sm">Revise everyday physics, chemistry, biology, health, environment and technological developments. Practise applying concepts to unfamiliar questions.</p></div><div class="p-5 rounded-2xl border border-slate-200 bg-slate-50"><h4 class="font-bold text-slate-900 mb-2">Reasoning and numerical ability</h4><p class="text-sm">Practise percentages, ratios, averages, data interpretation and logical reasoning under timed conditions. Record whether mistakes arise from arithmetic or interpretation.</p></div><div class="p-5 rounded-2xl border border-slate-200 bg-slate-50"><h4 class="font-bold text-slate-900 mb-2">Current affairs</h4><p class="text-sm">Connect Rajasthan, national and international developments to static syllabus topics. Keep a dated record of schemes, reports and important events.</p></div>
+</div>
+<h3 id="score-examples" class="text-xl font-bold text-slate-900 mt-8 mb-3">How to use the RAS Pre Marks Calculator</h3>
+<ol class="list-decimal pl-6 space-y-2 mb-5"><li>Match your responses with the answer key for your question paper series.</li><li>Enter the number of deleted questions, if any, and exclude them from your correct and incorrect counts.</li><li>Enter correct and incorrect answers separately. Do not count intentionally unattempted questions as wrong answers.</li><li>If applicable to your exam instructions, enable the blank OMR option and enter completely unmarked responses separately.</li><li>Review the estimated marks, accuracy and deductions. Recalculate when the final answer key is published.</li></ol>
+<h3 class="text-xl font-bold text-slate-900 mt-8 mb-3">Worked examples: calculating marks out of 200</h3>
+<div class="p-5 bg-indigo-50 rounded-2xl mb-4"><p class="font-semibold">Without deleted questions</p><p>Suppose you answer 100 questions correctly, 30 incorrectly and leave 20 intentionally unattempted. Your positive marks are 100 × 4/3 = 133.333… and your deduction is 30 × 4/9 = 13.333… . Your estimated score is <strong>120.00 marks</strong>. Accuracy is 100 ÷ 130 × 100 = 76.92%.</p></div>
+<div class="p-5 bg-slate-50 border border-slate-200 rounded-2xl mb-4"><p class="font-semibold">With deleted questions</p><p>Under the calculator's proportional redistribution model, if five questions are deleted, 145 remain. With 90 correct and 30 incorrect valid responses, the estimate is (90 − 30/3) × 200/145 = <strong>110.34 marks</strong>. Check the commission's applicable evaluation rules before treating this as an official score.</p></div>
+<h3 class="text-xl font-bold text-slate-900 mt-8 mb-3">Using mock test scores to improve preparation</h3>
+<p class="mb-4">A score alone does not identify your weakness. Record correct, incorrect and skipped questions after each mock. For example, 90 correct and 45 incorrect responses yield 100 marks without deletions. The same 90 correct with only 15 incorrect yield 113.33 marks. Reviewing the 30 avoidable errors is therefore as useful as learning new material. Compare accuracy across subjects and revisit the weakest topic before your next mock.</p>
+<p class="mb-4">For time management, try a first pass for confident answers, a second pass for questions requiring elimination or calculation, and a final review of the OMR sheet. Adapt the timing to your own mock performance. Follow the specific fifth-option and blank-response instructions printed for your examination.</p>
+<h3 class="text-xl font-bold text-slate-900 mt-8 mb-3">Answer keys, cutoffs and qualification</h3>
+<p class="mb-4">A provisional answer key may change following objections. Use the final key when available, and compare your estimated marks only with the cutoff for the same recruitment cycle and applicable category. Vacancies, paper difficulty and candidate performance can affect cutoffs. A calculator estimate or historical cutoff cannot guarantee selection.</p>
+<h3 class="text-xl font-bold text-slate-900 mt-8 mb-3">Official resources and editorial note</h3>
+<p class="mb-3">Read the <a class="text-indigo-700 underline" href="https://rpsc.rajasthan.gov.in/Static/Syllabus/68FB17B0-E0F3-4205-85A1-BEC20BEA21BE.pdf">RPSC 2024 preliminary examination scheme and syllabus (PDF)</a> and visit the <a class="text-indigo-700 underline" href="https://rpsc.rajasthan.gov.in/">official RPSC website</a> for recruitment notices, answer keys, results and applicable instructions. This independent educational guide and its worked examples are provided by markscalc.online, not by RPSC. Scores are estimates for self-assessment.</p>
+<a href="#calculator" class="inline-block mt-4 px-5 py-3 bg-indigo-600 text-white font-semibold rounded-xl">Calculate your RAS Prelims marks</a>
+</div></section>
 
         <!-- RAS Prelims Marking Scheme Explained (SEO & Educational Section) -->
         <section id="marking-scheme" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 border-t border-slate-200/70">
@@ -598,7 +517,7 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Official RPSC Evaluation Rules</span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">RAS Prelims Marking &amp; Deleted-Question Formula</h2>
                     <p class="text-slate-600 text-sm sm:text-base mt-2">
-                        Exact mathematical breakdown used by RPSC to compute Prelims scores, including revised answer key normalization.
+                        Score calculation and the calculator’s proportional redistribution model for deleted questions.
                     </p>
                 </div>
 
@@ -627,12 +546,12 @@
                                 <tr class="hover:bg-emerald-50/40">
                                     <td class="py-4 px-5 sm:px-6 font-semibold text-emerald-800">Correct Answer Weightage</td>
                                     <td class="py-4 px-5 sm:px-6 font-bold text-emerald-700">+1.3333 Marks</td>
-                                    <td class="py-4 px-5 sm:px-6 font-mono text-xs text-emerald-800 bg-emerald-50/80 rounded">+200 / (150 − Deleted) = +4/3</td>
+                                    <td class="py-4 px-5 sm:px-6 font-mono text-xs text-emerald-800 bg-emerald-50/80 rounded">+200 / (150 − Deleted); +4/3 if none deleted</td>
                                 </tr>
                                 <tr class="hover:bg-rose-50/40">
                                     <td class="py-4 px-5 sm:px-6 font-semibold text-rose-800">Negative Marking (1/3rd)</td>
                                     <td class="py-4 px-5 sm:px-6 font-bold text-rose-600">-0.4444 Marks</td>
-                                    <td class="py-4 px-5 sm:px-6 font-mono text-xs text-rose-800 bg-rose-50/80 rounded">-(1/3) × Positive Weightage = -4/9</td>
+                                    <td class="py-4 px-5 sm:px-6 font-mono text-xs text-rose-800 bg-rose-50/80 rounded">−(1/3) × Positive Weightage; −4/9 if none deleted</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50/80">
                                     <td class="py-4 px-5 sm:px-6 font-semibold text-slate-800">Deleted Questions Normalization</td>
@@ -658,82 +577,7 @@
         </section>
 
         <!-- Popular Exams Comparison Table -->
-        <section id="exam-comparison" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200/70">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center max-w-2xl mx-auto mb-10">
-                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Quick Reference</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Marking Scheme Comparison Across Exams</h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-2">Compare positive marks and negative marking penalties across major Rajasthan &amp; national exams.</p>
-                </div>
-
-                <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
-                                    <th class="py-3.5 px-5 font-bold">Exam Name</th>
-                                    <th class="py-3.5 px-4 font-bold">Questions</th>
-                                    <th class="py-3.5 px-4 font-bold">Max Marks</th>
-                                    <th class="py-3.5 px-4 font-bold">Right Mark</th>
-                                    <th class="py-3.5 px-4 font-bold">Negative Rule</th>
-                                    <th class="py-3.5 px-5 font-bold text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-200/70">
-                                <tr class="bg-indigo-50/30">
-                                    <td class="py-3.5 px-5 font-bold text-slate-900">RAS Prelims (RPSC)</td>
-                                    <td class="py-3.5 px-4 text-slate-700">150</td>
-                                    <td class="py-3.5 px-4 text-slate-700">200</td>
-                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+4/3 (1.33)</td>
-                                    <td class="py-3.5 px-4 font-semibold text-rose-600">1/3rd (-0.44)</td>
-                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('ras_prelims'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
-                                </tr>
-                                <tr>
-                                    <td class="py-3.5 px-5 font-semibold text-slate-900">RPSC Sub-Inspector (Paper I/II)</td>
-                                    <td class="py-3.5 px-4 text-slate-700">100</td>
-                                    <td class="py-3.5 px-4 text-slate-700">200</td>
-                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+2.00</td>
-                                    <td class="py-3.5 px-4 font-semibold text-rose-600">1/3rd (-0.67)</td>
-                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('rpsc_si'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
-                                </tr>
-                                <tr>
-                                    <td class="py-3.5 px-5 font-semibold text-slate-900">Rajasthan CET (Grad / 12th)</td>
-                                    <td class="py-3.5 px-4 text-slate-700">150</td>
-                                    <td class="py-3.5 px-4 text-slate-700">300</td>
-                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+2.00</td>
-                                    <td class="py-3.5 px-4 text-slate-500">No Negative</td>
-                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('raj_cet'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
-                                </tr>
-                                <tr>
-                                    <td class="py-3.5 px-5 font-semibold text-slate-900">UPSC CSE Prelims (GS-I)</td>
-                                    <td class="py-3.5 px-4 text-slate-700">100</td>
-                                    <td class="py-3.5 px-4 text-slate-700">200</td>
-                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+2.00</td>
-                                    <td class="py-3.5 px-4 font-semibold text-rose-600">1/3rd (-0.67)</td>
-                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('upsc_gs1'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
-                                </tr>
-                                <tr>
-                                    <td class="py-3.5 px-5 font-semibold text-slate-900">SSC CGL Tier-1</td>
-                                    <td class="py-3.5 px-4 text-slate-700">100</td>
-                                    <td class="py-3.5 px-4 text-slate-700">200</td>
-                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+2.00</td>
-                                    <td class="py-3.5 px-4 font-semibold text-rose-600">1/4th (-0.50)</td>
-                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('ssc_cgl'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
-                                </tr>
-                                <tr>
-                                    <td class="py-3.5 px-5 font-semibold text-slate-900">REET (Level 1 &amp; Level 2)</td>
-                                    <td class="py-3.5 px-4 text-slate-700">150</td>
-                                    <td class="py-3.5 px-4 text-slate-700">150</td>
-                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+1.00</td>
-                                    <td class="py-3.5 px-4 text-slate-500">No Negative</td>
-                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('reet_level'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
+        
 
         <!-- FAQ Accordion Section -->
         <section id="faq" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 border-t border-slate-200/70">
@@ -762,7 +606,7 @@
                             <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                            If you multiply 90 correct answers by 1.33 instead of 4/3, you get 119.70 instead of the true score of 120.00—a 0.30 mark error that can decide cutoff qualification! Our calculator computes using exact fractions (<code>Correct × 4/3 − Incorrect × 4/9</code>) first and rounds the final result to 2 decimal places, matching RPSC's official evaluation method.
+                            If you multiply 90 correct answers by 1.33 instead of 4/3, you get 119.70 instead of the true score of 120.00—a 0.30 mark error that can decide cutoff qualification! Our calculator computes using exact fractions (<code>Correct × 4/3 − Incorrect × 4/9</code>) first and rounds the final result to 2 decimal places, avoiding premature rounding.
                         </div>
                     </div>
 
@@ -784,7 +628,7 @@
                             <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
                         <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                            No. All calculations happen 100% locally inside your browser in real time. No login, roll number, or personal data is required or sent to any server.
+                            The calculator processes your entered scores in your browser without requiring a login or roll number. This statement concerns calculator inputs, not general website analytics or third-party resources.
                         </div>
                     </div>
                 </div>
@@ -796,7 +640,7 @@
     <footer class="bg-slate-900 text-slate-400 py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div>
-                <a href="#" class="flex items-center gap-2 text-white font-extrabold text-lg">
+                <a href="/" class="flex items-center gap-2 text-white font-extrabold text-lg">
                     <span class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white text-xs font-bold">M</span>
                     <span>marks<span class="text-indigo-400">calc</span>.online</span>
                 </a>
@@ -810,7 +654,7 @@
 
             <div class="flex flex-wrap gap-6 text-xs font-medium text-slate-300">
                 <a href="#calculator" class="hover:text-white transition-colors">RAS Prelims Calculator</a>
-                <a href="#exam-directory" class="hover:text-white transition-colors">All Exam Presets</a>
+                <a href="/" class="hover:text-white transition-colors">All Exam Calculators</a>
                 <a href="#marking-scheme" class="hover:text-white transition-colors">Marking Scheme</a>
                 <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
             </div>
@@ -1485,7 +1329,7 @@
         /**
          * Mobile Menu Toggle
          */
-        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
             const menu = document.getElementById('mobile-menu');
             const isExpanded = document.getElementById('mobile-menu-btn').getAttribute('aria-expanded') === 'true';
             menu.classList.toggle('hidden');
