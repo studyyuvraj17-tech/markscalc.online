@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>markscalc.online — RAS Prelims & Competitive Exam Negative Marking Calculator</title>
+    <meta name="description" content="Calculate your exact RAS Prelims (RPSC) score instantly with accurate 1/3 negative marking (+4/3, -4/9), accuracy percentage, and attempt breakdown on markscalc.online.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Remove default number input spin buttons for cleaner custom stepper UX */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Toast Notification Banner (Replaces alert() for clean UX) -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 text-sm font-medium">
+            <span id="toast-icon" class="text-emerald-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </span>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center text-white shadow-sm group-hover:shadow transition-all">
+                    <!-- Calculator + Academic Cap Badge Icon -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+                        marks<span class="text-indigo-600">calc</span><span class="text-slate-400 font-semibold">.online</span>
+                    </span>
+                    <span class="text-[10px] font-medium text-slate-500 tracking-wide uppercase mt-0.5">Exam Score Engine</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#calculator" class="hover:text-indigo-600 transition-colors">Calculator</a>
+                <div class="relative group">
+                    <a href="#exam-directory" class="inline-flex items-center gap-1 hover:text-indigo-600 transition-colors py-2">
+                        <span>Exam Calculators</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    <!-- Quick Dropdown -->
+                    <div class="absolute left-0 mt-0 w-60 rounded-2xl bg-white shadow-xl border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
+                        <button type="button" onclick="selectPreset('ras_prelims')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-indigo-50 flex items-center justify-between text-slate-700 font-medium">
+                            <span>RAS Prelims (RPSC)</span>
+                            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">Live</span>
+                        </button>
+                        <button type="button" onclick="selectPreset('rpsc_si')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600">
+                            <span>RPSC SI (Paper I &amp; II)</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600">Preset</span>
+                        </button>
+                        <button type="button" onclick="selectPreset('raj_cet')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600">
+                            <span>Rajasthan CET (Grad/12th)</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600">Preset</span>
+                        </button>
+                        <button type="button" onclick="selectPreset('upsc_gs1')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600">
+                            <span>UPSC CSE Prelims GS-I</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600">Preset</span>
+                        </button>
+                        <button type="button" onclick="selectPreset('ssc_cgl')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600">
+                            <span>SSC CGL Tier-1</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600">Preset</span>
+                        </button>
+                        <button type="button" onclick="selectPreset('reet_level')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center justify-between text-slate-600">
+                            <span>REET (Eligibility)</span>
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600">Preset</span>
+                        </button>
+                        <div class="border-t border-slate-100 my-1"></div>
+                        <button type="button" onclick="selectPreset('custom')" class="w-full text-left px-4 py-2 text-xs font-semibold text-indigo-600 hover:bg-indigo-50">
+                            + Custom Marking Scheme
+                        </button>
+                    </div>
+                </div>
+                <a href="#marking-scheme" class="hover:text-indigo-600 transition-colors">RAS Formula</a>
+                <a href="#exam-comparison" class="hover:text-indigo-600 transition-colors">Comparison</a>
+                <a href="#faq" class="hover:text-indigo-600 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Quick Exam Jump & Mobile Menu Toggle -->
+            <div class="flex items-center gap-2">
+                <div class="hidden sm:flex items-center relative">
+                    <select aria-label="Quick switch exam" id="nav-exam-select" onchange="selectPreset(this.value)"
+                        class="appearance-none pl-3 pr-8 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-semibold border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer transition-colors">
+                        <option value="ras_prelims" selected>RAS Prelims (RPSC)</option>
+                        <option value="rpsc_si">RPSC SI (Paper I/II)</option>
+                        <option value="raj_cet">Rajasthan CET</option>
+                        <option value="upsc_gs1">UPSC CSE GS-I</option>
+                        <option value="ssc_cgl">SSC CGL Tier-1</option>
+                        <option value="reet_level">REET Eligibility</option>
+                        <option value="custom">Custom Exam...</option>
+                    </select>
+                    <svg class="w-3.5 h-3.5 text-slate-500 absolute right-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#calculator" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Score Calculator</a>
+            <a href="#exam-directory" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">All Exam Presets</a>
+            <a href="#marking-scheme" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">RAS Formula &amp; Rules</a>
+            <a href="#exam-comparison" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Exam Comparison</a>
+            <a href="#faq" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">FAQ</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero & Interactive Calculator Section (Immediate Utility Above the Fold) -->
+        <section id="calculator" class="pt-5 pb-14 sm:pt-8 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-indigo-50/70 via-slate-50 to-slate-50">
+            <div class="max-w-6xl mx-auto">
+                <!-- Compact Hero Header -->
+                <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-indigo-100 shadow-2xs text-xs font-semibold text-indigo-700 mb-3">
+                        <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Official RPSC 1/3rd Negative &amp; Deleted-Question Formula</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Exact Competitive Exam Marks Calculator
+                    </h1>
+                    <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Enter your correct and incorrect attempts for instant negative-marking scorecards, accuracy metrics, and cutoff insights.
+                    </p>
+                </div>
+
+                <!-- Quick Exam Selector Pills -->
+                <div class="flex items-center justify-start lg:justify-center gap-2 overflow-x-auto pb-3 mb-4 no-scrollbar" role="tablist" aria-label="Select Exam Preset">
+                    <button type="button" data-preset="ras_prelims" onclick="selectPreset('ras_prelims')" class="preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all border bg-indigo-600 text-white border-indigo-600 shadow-sm flex items-center gap-2">
+                        <span>RAS Prelims (RPSC)</span>
+                        <span class="text-[10px] uppercase tracking-wider bg-white/20 text-white px-1.5 py-0.5 rounded-md">Active</span>
+                    </button>
+                    <button type="button" data-preset="rpsc_si" onclick="selectPreset('rpsc_si')" class="preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
+                        RPSC Sub-Inspector
+                    </button>
+                    <button type="button" data-preset="raj_cet" onclick="selectPreset('raj_cet')" class="preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
+                        Rajasthan CET
+                    </button>
+                    <button type="button" data-preset="upsc_gs1" onclick="selectPreset('upsc_gs1')" class="preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
+                        UPSC CSE (GS-I)
+                    </button>
+                    <button type="button" data-preset="ssc_cgl" onclick="selectPreset('ssc_cgl')" class="preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
+                        SSC CGL Tier-1
+                    </button>
+                    <button type="button" data-preset="reet_level" onclick="selectPreset('reet_level')" class="preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
+                        REET
+                    </button>
+                    <button type="button" data-preset="custom" onclick="selectPreset('custom')" class="preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        <span>Custom Exam</span>
+                    </button>
+                </div>
+
+                <!-- Main Calculator Workspace Card -->
+                <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/90 overflow-hidden">
+                    <!-- Active Exam Banner Header -->
+                    <div class="bg-slate-900 text-white px-5 py-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold uppercase tracking-wider">
+                                    Active Exam
+                                </span>
+                                <span id="exam-board-tag" class="text-xs text-slate-400 font-medium">RPSC • Rajasthan</span>
+                            </div>
+                            <h2 id="exam-title" class="text-lg sm:text-2xl font-bold mt-1 tracking-tight">RAS Prelims (RTS Combined Competitive Exam)</h2>
+                        </div>
+                        <!-- Marking Scheme Pills -->
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+                            <div class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200">
+                                Max: <strong id="badge-max-marks" class="text-white">200</strong>
+                            </div>
+                            <div class="px-3 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-800/70 text-emerald-300">
+                                Right: <strong id="badge-pos-marks">+4/3 (+1.3333)</strong>
+                            </div>
+                            <div class="px-3 py-1.5 rounded-xl bg-rose-950/70 border border-rose-800/70 text-rose-300">
+                                Wrong: <strong id="badge-neg-marks">-4/9 (-0.4444)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Rule Editor Drawer (Shown when Custom Mode is active) -->
+                    <div id="custom-rules-panel" class="hidden bg-indigo-50/80 border-b border-indigo-100 px-5 py-4 sm:px-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-800">Custom Exam Parameters</span>
+                            <button type="button" onclick="selectPreset('ras_prelims')" class="text-xs font-semibold text-indigo-600 hover:underline">Restore RAS Prelims Defaults</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="custom-pos" class="block text-xs font-semibold text-slate-700 mb-1">Marks per Correct Answer</label>
+                                <input type="number" step="any" min="0.1" id="custom-pos" value="2" oninput="applyCustomRules()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="custom-neg-ratio" class="block text-xs font-semibold text-slate-700 mb-1">Negative Marking Deduction</label>
+                                <select id="custom-neg-ratio" onchange="applyCustomRules()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                    <option value="0.3333333333333333">1/3rd of Question Marks (0.33x)</option>
+                                    <option value="0.25" selected>1/4th of Question Marks (0.25x)</option>
+                                    <option value="0.5">1/2 of Question Marks (0.50x)</option>
+                                    <option value="0">No Negative Marking (0)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="custom-total-q" class="block text-xs font-semibold text-slate-700 mb-1">Total Questions in Paper</label>
+                                <input type="number" min="1" max="500" id="custom-total-q" value="100" oninput="applyCustomRules()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Two-Column Calculator Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <!-- Left Column: User Inputs (7 cols on lg) -->
+                        <div class="lg:col-span-7 p-5 sm:p-8 border-b lg:border-b-0 lg:border-r border-slate-200/80 space-y-5">
+                            
+                            <!-- Paper Questions & RPSC Deleted Questions Row -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- Total Paper Questions -->
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div>
+                                        <label for="input-total" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Paper Questions</label>
+                                        <span id="valid-q-subtitle" class="text-xs font-semibold text-slate-700">150 Valid Qs</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <input type="number" id="input-total" inputmode="numeric" min="1" max="500" value="150" readonly
+                                            class="w-16 text-center py-1.5 px-1.5 rounded-xl font-extrabold text-sm bg-slate-100 text-slate-700 border border-slate-200 focus:outline-none transition-colors">
+                                        <button type="button" id="toggle-lock-btn" onclick="toggleTotalLock()" title="Unlock to edit base questions"
+                                            class="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-indigo-600 hover:border-indigo-300 transition-colors">
+                                            <svg id="lock-icon-closed" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                            <svg id="lock-icon-open" class="w-3.5 h-3.5 hidden text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- RPSC Deleted Questions Adjuster (0 to 20) -->
+                                <div id="deleted-q-card" class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                    <div>
+                                        <label for="input-deleted" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Deleted Qs</label>
+                                        <span class="text-[11px] text-slate-500">RPSC Key Normalization</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="stepDeleted(-1)" aria-label="Decrease deleted questions"
+                                            class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 font-bold text-sm flex items-center justify-center transition-colors">−</button>
+                                        <input type="number" id="input-deleted" inputmode="numeric" min="0" max="20" value="0"
+                                            oninput="handleDeletedInput()"
+                                            class="w-12 text-center py-1.5 px-1 rounded-xl font-extrabold text-sm bg-white text-slate-900 border border-slate-200 focus:border-indigo-500 focus:outline-none">
+                                        <button type="button" onclick="stepDeleted(1)" aria-label="Increase deleted questions"
+                                            class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 font-bold text-sm flex items-center justify-center transition-colors">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Validation Alert Banner -->
+                            <div id="validation-warning" role="alert" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                <span id="validation-text">Correct + Incorrect answers cannot exceed Valid Questions (150).</span>
+                            </div>
+
+                            <!-- Input 1: Correct Answers -->
+                            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 border border-emerald-200/80 transition-all focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-500/10">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div>
+                                        <label for="input-correct" class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                            Correct Answers
+                                        </label>
+                                        <p class="text-xs text-slate-500 mt-0.5">Right responses (<span id="hint-pos-mark">+1.3333</span> marks each)</p>
+                                    </div>
+                                    <span id="live-pos-badge" class="text-sm font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-1 rounded-lg">
+                                        +0.00
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="stepInput('correct', -1)" aria-label="Decrease correct answers"
+                                        class="w-12 h-12 shrink-0 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 active:scale-95 text-slate-700 font-bold text-xl flex items-center justify-center shadow-2xs transition-all select-none">
+                                        −
+                                    </button>
+                                    <input type="number" id="input-correct" inputmode="numeric" min="0" max="150" placeholder="0"
+                                        oninput="handleAttemptInput('correct')"
+                                        class="w-full h-12 text-center text-2xl font-extrabold text-slate-900 bg-white rounded-xl border border-slate-300 focus:border-emerald-500 focus:outline-none">
+                                    <button type="button" onclick="stepInput('correct', 1)" aria-label="Increase correct answers"
+                                        class="w-12 h-12 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xl flex items-center justify-center shadow-sm transition-all select-none">
+                                        +
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Input 2: Incorrect Answers -->
+                            <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/40 border border-rose-200/80 transition-all focus-within:border-rose-400 focus-within:ring-4 focus-within:ring-rose-500/10">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div>
+                                        <label for="input-incorrect" class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                            Incorrect Answers
+                                        </label>
+                                        <p class="text-xs text-slate-500 mt-0.5">Wrong responses (<span id="hint-neg-mark">-0.4444</span> marks each)</p>
+                                    </div>
+                                    <span id="live-neg-badge" class="text-sm font-bold text-rose-700 bg-rose-100/80 px-2.5 py-1 rounded-lg">
+                                        -0.00
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="stepInput('incorrect', -1)" aria-label="Decrease incorrect answers"
+                                        class="w-12 h-12 shrink-0 rounded-xl bg-white border border-slate-200 hover:border-rose-400 hover:bg-rose-50 active:scale-95 text-slate-700 font-bold text-xl flex items-center justify-center shadow-2xs transition-all select-none">
+                                        −
+                                    </button>
+                                    <input type="number" id="input-incorrect" inputmode="numeric" min="0" max="150" placeholder="0"
+                                        oninput="handleAttemptInput('incorrect')"
+                                        class="w-full h-12 text-center text-2xl font-extrabold text-slate-900 bg-white rounded-xl border border-slate-300 focus:border-rose-500 focus:outline-none">
+                                    <button type="button" onclick="stepInput('incorrect', 1)" aria-label="Increase incorrect answers"
+                                        class="w-12 h-12 shrink-0 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xl flex items-center justify-center shadow-sm transition-all select-none">
+                                        +
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Optional RPSC 5th Option ('E') Rule Toggle & Input -->
+                            <div id="fifth-option-wrapper" class="rounded-2xl bg-slate-50 border border-slate-200/90 p-3.5 sm:p-4">
+                                <div class="flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 font-extrabold text-xs flex items-center justify-center shrink-0">E</span>
+                                        <div>
+                                            <span class="text-xs sm:text-sm font-bold text-slate-800 block">RPSC 5th Option ('E') Blank Check</span>
+                                            <span class="text-[11px] text-slate-500">Optional: Check penalty if Option 'E' wasn't darkened</span>
+                                        </div>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                        <input type="checkbox" id="toggle-fifth-option" onchange="toggleFifthOptionPanel()" class="sr-only peer">
+                                        <div class="w-10 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-400 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                                    </label>
+                                </div>
+
+                                <!-- Expandable Blank Question Input -->
+                                <div id="fifth-option-panel" class="hidden mt-3.5 pt-3.5 border-t border-slate-200/80 space-y-2.5">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <label for="input-blank" class="text-xs font-semibold text-slate-700">
+                                            Questions left completely blank (no A/B/C/D/E filled):
+                                        </label>
+                                        <div class="flex items-center gap-2">
+                                            <button type="button" onclick="stepBlank(-1)" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-sm">−</button>
+                                            <input type="number" id="input-blank" inputmode="numeric" min="0" max="150" placeholder="0"
+                                                oninput="recalculate()"
+                                                class="w-16 h-8 text-center font-bold text-sm bg-white rounded-lg border border-slate-300 focus:border-indigo-500 focus:outline-none">
+                                            <button type="button" onclick="stepBlank(1)" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-sm">+</button>
+                                        </div>
+                                    </div>
+                                    <p id="fifth-option-status" class="text-[11px] text-slate-500 bg-white px-3 py-2 rounded-xl border border-slate-200/70">
+                                        Under RPSC rules, 1/3rd penalty applies for every blank question above 10% of paper (or per blank question as notified).
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Auto-Calculated Attempt Summary Strip -->
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+                                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Attempted</span>
+                                    <span id="stat-attempted" class="text-lg font-extrabold text-slate-800 mt-0.5 block">0</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+                                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Unattempted</span>
+                                    <span id="stat-unattempted" class="text-lg font-extrabold text-slate-600 mt-0.5 block">150</span>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+                                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Attempt %</span>
+                                    <span id="stat-attempt-rate" class="text-lg font-extrabold text-indigo-600 mt-0.5 block">0%</span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Action Buttons -->
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="calculateAndHighlight()"
+                                    class="flex-1 py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-200 transition-all flex items-center justify-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                    <span>Calculate Score</span>
+                                </button>
+                                <button type="button" onclick="resetCalculator()"
+                                    class="py-3.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm sm:text-base transition-colors">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Live Results Dashboard (5 cols on lg) -->
+                        <div id="results-dashboard" class="lg:col-span-5 p-5 sm:p-8 bg-slate-50/70 flex flex-col justify-between transition-all">
+                            <div>
+                                <div class="flex items-center justify-between mb-3.5">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Scorecard</span>
+                                    <span id="score-percentage-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">
+                                        0.00% Marks
+                                    </span>
+                                </div>
+
+                                <!-- Hero Net Score Box -->
+                                <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm text-center relative overflow-hidden">
+                                    <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-indigo-500 via-emerald-500 to-indigo-600"></div>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Final Net Score (RPSC Rounded)</span>
+                                    <div class="mt-1.5 flex items-baseline justify-center gap-1.5">
+                                        <span id="result-net-score" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">0.00</span>
+                                        <span class="text-lg sm:text-xl font-semibold text-slate-400">/ <span id="result-max-marks">200</span></span>
+                                    </div>
+                                    <div class="mt-2 flex items-center justify-center gap-2 text-xs">
+                                        <span id="result-four-decimal" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono font-semibold">Exact: 0.0000</span>
+                                        <span id="result-exact-fraction" class="text-slate-500 font-medium">0/9 marks</span>
+                                    </div>
+                                </div>
+
+                                <!-- Marks Breakdown Grid -->
+                                <div class="grid grid-cols-2 gap-3 mt-3.5">
+                                    <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80">
+                                        <div class="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                                            <span>Positive Marks</span>
+                                        </div>
+                                        <div id="result-positive" class="text-xl font-extrabold text-emerald-600 mt-1">+0.00</div>
+                                        <div id="result-pos-formula" class="text-[11px] text-slate-400 mt-0.5">0 × 1.3333</div>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80">
+                                        <div class="flex items-center gap-1.5 text-xs font-semibold text-rose-700">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                                            <span>Negative Deducted</span>
+                                        </div>
+                                        <div id="result-negative" class="text-xl font-extrabold text-rose-600 mt-1">-0.00</div>
+                                        <div id="result-neg-formula" class="text-[11px] text-slate-400 mt-0.5">0 × 0.4444</div>
+                                    </div>
+                                </div>
+
+                                <!-- Accuracy & Visual Distribution Bar -->
+                                <div class="mt-3.5 p-4 rounded-2xl bg-white border border-slate-200/80">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-bold text-slate-700">Accuracy Rate</span>
+                                        <span id="result-accuracy" class="text-sm font-extrabold text-indigo-600">0.0%</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex" title="Question Breakdown: Green = Correct, Red = Incorrect, Gray = Unattempted">
+                                        <div id="bar-correct" style="width: 0%" class="bg-emerald-500 h-full transition-all duration-300"></div>
+                                        <div id="bar-incorrect" style="width: 0%" class="bg-rose-500 h-full transition-all duration-300"></div>
+                                        <div id="bar-unattempted" style="width: 100%" class="bg-slate-200 h-full transition-all duration-300"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[11px] text-slate-500 mt-2">
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Right (<span id="legend-right">0</span>)</span>
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Wrong (<span id="legend-wrong">0</span>)</span>
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-300"></span> Left (<span id="legend-left">150</span>)</span>
+                                    </div>
+                                </div>
+
+                                <!-- RAS Prelims Historical Cutoff Reference Gauge -->
+                                <div id="cutoff-gauge-card" class="mt-3.5 p-4 rounded-2xl bg-white border border-slate-200/80">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="text-xs font-bold text-slate-700">RAS Prelims Historical Cutoff Context</span>
+                                        <span id="cutoff-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">Awaiting Score</span>
+                                    </div>
+                                    <!-- Benchmark Marker Bar (0 to 200 scale) -->
+                                    <div class="relative w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-2">
+                                        <!-- Historical safe zone highlight (~42% to ~52% of 200 = 84 to 104 marks) -->
+                                        <div style="left: 40%; width: 14%;" class="absolute top-0 bottom-0 bg-indigo-200/80" title="Recent Gen/OBC Cutoff Zone (80–108)"></div>
+                                        <div id="cutoff-user-marker" style="width: 0%" class="h-full bg-indigo-600 rounded-full transition-all duration-300"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1.5 font-medium">
+                                        <span>SC/ST Ref: ~75–85</span>
+                                        <span>Gen/OBC/EWS Ref: ~85–102</span>
+                                        <span>Max: 200</span>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400 mt-1">
+                                        *Reference only based on past RPSC RAS Prelims cycles (2018–2023). Actual cutoffs vary by vacancy &amp; difficulty.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Copy / Share Result Action -->
+                            <div class="mt-5 pt-4 border-t border-slate-200/80">
+                                <button type="button" onclick="copyResultSummary()"
+                                    class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
+                                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                                    <span>Share / Copy Scorecard (WhatsApp &amp; Telegram)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exam Directory Section -->
+        <section id="exam-directory" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200/70">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Supported Exam Engines</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Select Your Competitive Exam</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1">Pre-configured with official question counts, positive marks, and negative marking ratios.</p>
+                    </div>
+                    <button type="button" onclick="selectPreset('custom'); scrollToCalc();" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-sm font-semibold transition-colors">
+                        + Create Custom Exam Rule
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Card 1: RAS Prelims (Featured Active) -->
+                    <div onclick="selectPreset('ras_prelims'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-indigo-50/50 border-2 border-indigo-600 shadow-sm hover:shadow-md transition-all relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider">Active / Featured</span>
+                            <span class="text-xs font-semibold text-indigo-700">RPSC</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">RAS Prelims (GK &amp; GS)</h3>
+                        <p class="text-xs text-slate-600 mt-1">Rajasthan State &amp; Subordinate Services Combined Competitive Exam</p>
+                        <div class="mt-4 pt-4 border-t border-indigo-100 grid grid-cols-3 gap-2 text-xs">
+                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">150 Qs</strong></div>
+                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+4/3 (1.33)</strong></div>
+                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-rose-600">-4/9 (-0.44)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: RPSC SI -->
+                    <div onclick="selectPreset('rpsc_si'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Ready Preset</span>
+                            <span class="text-xs font-semibold text-slate-500">RPSC</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">RPSC Sub-Inspector (Paper I &amp; II)</h3>
+                        <p class="text-xs text-slate-600 mt-1">Paper-I (General Hindi) &amp; Paper-II (GK &amp; General Science)</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs">
+                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">100 Qs</strong></div>
+                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+2.00</strong></div>
+                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-rose-600">-0.67 (1/3)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Rajasthan CET -->
+                    <div onclick="selectPreset('raj_cet'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Ready Preset</span>
+                            <span class="text-xs font-semibold text-slate-500">RSSB</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Rajasthan CET (Grad / 12th)</h3>
+                        <p class="text-xs text-slate-600 mt-1">Common Eligibility Test (Graduation &amp; Senior Secondary Level)</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs">
+                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">150 Qs</strong></div>
+                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+2.00</strong></div>
+                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-slate-600">0 (No Neg)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: UPSC CSE Prelims -->
+                    <div onclick="selectPreset('upsc_gs1'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Ready Preset</span>
+                            <span class="text-xs font-semibold text-slate-500">UPSC</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">UPSC CSE Prelims GS-I</h3>
+                        <p class="text-xs text-slate-600 mt-1">Civil Services Preliminary General Studies Paper-I</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs">
+                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">100 Qs</strong></div>
+                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+2.00</strong></div>
+                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-rose-600">-0.67 (1/3)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: SSC CGL Tier-1 -->
+                    <div onclick="selectPreset('ssc_cgl'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Ready Preset</span>
+                            <span class="text-xs font-semibold text-slate-500">SSC</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">SSC CGL Tier-1</h3>
+                        <p class="text-xs text-slate-600 mt-1">Combined Graduate Level Tier-1 Objective Examination</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs">
+                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">100 Qs</strong></div>
+                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+2.00</strong></div>
+                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-rose-600">-0.50 (1/4)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: REET & Custom -->
+                    <div onclick="selectPreset('reet_level'); scrollToCalc();" class="cursor-pointer group p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-400 shadow-2xs hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Ready Preset</span>
+                            <span class="text-xs font-semibold text-slate-500">RBSE</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">REET (Level 1 &amp; Level 2)</h3>
+                        <p class="text-xs text-slate-600 mt-1">Rajasthan Eligibility Examination for Teachers</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs">
+                            <div><span class="text-slate-400 block">Questions</span><strong class="text-slate-800">150 Qs</strong></div>
+                            <div><span class="text-slate-400 block">Right</span><strong class="text-emerald-700">+1.00</strong></div>
+                            <div><span class="text-slate-400 block">Wrong</span><strong class="text-slate-600">0 (No Neg)</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RAS Prelims Marking Scheme Explained (SEO & Educational Section) -->
+        <section id="marking-scheme" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 border-t border-slate-200/70">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Official RPSC Evaluation Rules</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">RAS Prelims Marking &amp; Deleted-Question Formula</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">
+                        Exact mathematical breakdown used by RPSC to compute Prelims scores, including revised answer key normalization.
+                    </p>
+                </div>
+
+                <!-- Clean Responsive Breakdown Table -->
+                <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                    <th class="py-4 px-5 sm:px-6 font-semibold">Exam Parameter</th>
+                                    <th class="py-4 px-5 sm:px-6 font-semibold">Official Value</th>
+                                    <th class="py-4 px-5 sm:px-6 font-semibold">Exact Fraction / Formula</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200/80 text-sm">
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="py-4 px-5 sm:px-6 font-semibold text-slate-800">Paper Name</td>
+                                    <td class="py-4 px-5 sm:px-6 text-slate-600">General Knowledge &amp; General Science</td>
+                                    <td class="py-4 px-5 sm:px-6 text-slate-500">Objective Type (5-Option OMR)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="py-4 px-5 sm:px-6 font-semibold text-slate-800">Total Questions &amp; Max Marks</td>
+                                    <td class="py-4 px-5 sm:px-6 font-bold text-slate-900">150 Questions • 200 Marks</td>
+                                    <td class="py-4 px-5 sm:px-6 text-slate-500">Duration: 3 Hours (180 Minutes)</td>
+                                </tr>
+                                <tr class="hover:bg-emerald-50/40">
+                                    <td class="py-4 px-5 sm:px-6 font-semibold text-emerald-800">Correct Answer Weightage</td>
+                                    <td class="py-4 px-5 sm:px-6 font-bold text-emerald-700">+1.3333 Marks</td>
+                                    <td class="py-4 px-5 sm:px-6 font-mono text-xs text-emerald-800 bg-emerald-50/80 rounded">+200 / (150 − Deleted) = +4/3</td>
+                                </tr>
+                                <tr class="hover:bg-rose-50/40">
+                                    <td class="py-4 px-5 sm:px-6 font-semibold text-rose-800">Negative Marking (1/3rd)</td>
+                                    <td class="py-4 px-5 sm:px-6 font-bold text-rose-600">-0.4444 Marks</td>
+                                    <td class="py-4 px-5 sm:px-6 font-mono text-xs text-rose-800 bg-rose-50/80 rounded">-(1/3) × Positive Weightage = -4/9</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="py-4 px-5 sm:px-6 font-semibold text-slate-800">Deleted Questions Normalization</td>
+                                    <td class="py-4 px-5 sm:px-6 font-semibold text-slate-700">Max Marks stay 200</td>
+                                    <td class="py-4 px-5 sm:px-6 text-slate-500">Remaining valid questions carry higher weightage</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- RPSC 5th Option Rule Callout -->
+                <div class="mt-6 p-5 rounded-2xl bg-amber-50/80 border border-amber-200/90 flex items-start gap-3.5">
+                    <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                        <strong class="font-bold block mb-1">RPSC 5th Option ('E') &amp; 10% Blank Rule:</strong>
+                        Every RPSC question has 5 circles (A, B, C, D, E). Darkening circle <strong>'E'</strong> marks a question as intentionally unattempted with <strong>0 penalty</strong>. Leaving any question completely blank (none of the 5 circles darkened) attracts a <strong>1/3rd (-0.4444)</strong> deduction, and leaving more than 10% of questions completely blank results in disqualification. Use the <strong>RPSC 5th Option Blank Check</strong> toggle inside the calculator to verify blank-circle deductions.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Exams Comparison Table -->
+        <section id="exam-comparison" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200/70">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Quick Reference</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Marking Scheme Comparison Across Exams</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">Compare positive marks and negative marking penalties across major Rajasthan &amp; national exams.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+                                    <th class="py-3.5 px-5 font-bold">Exam Name</th>
+                                    <th class="py-3.5 px-4 font-bold">Questions</th>
+                                    <th class="py-3.5 px-4 font-bold">Max Marks</th>
+                                    <th class="py-3.5 px-4 font-bold">Right Mark</th>
+                                    <th class="py-3.5 px-4 font-bold">Negative Rule</th>
+                                    <th class="py-3.5 px-5 font-bold text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200/70">
+                                <tr class="bg-indigo-50/30">
+                                    <td class="py-3.5 px-5 font-bold text-slate-900">RAS Prelims (RPSC)</td>
+                                    <td class="py-3.5 px-4 text-slate-700">150</td>
+                                    <td class="py-3.5 px-4 text-slate-700">200</td>
+                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+4/3 (1.33)</td>
+                                    <td class="py-3.5 px-4 font-semibold text-rose-600">1/3rd (-0.44)</td>
+                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('ras_prelims'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-5 font-semibold text-slate-900">RPSC Sub-Inspector (Paper I/II)</td>
+                                    <td class="py-3.5 px-4 text-slate-700">100</td>
+                                    <td class="py-3.5 px-4 text-slate-700">200</td>
+                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+2.00</td>
+                                    <td class="py-3.5 px-4 font-semibold text-rose-600">1/3rd (-0.67)</td>
+                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('rpsc_si'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-5 font-semibold text-slate-900">Rajasthan CET (Grad / 12th)</td>
+                                    <td class="py-3.5 px-4 text-slate-700">150</td>
+                                    <td class="py-3.5 px-4 text-slate-700">300</td>
+                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+2.00</td>
+                                    <td class="py-3.5 px-4 text-slate-500">No Negative</td>
+                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('raj_cet'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-5 font-semibold text-slate-900">UPSC CSE Prelims (GS-I)</td>
+                                    <td class="py-3.5 px-4 text-slate-700">100</td>
+                                    <td class="py-3.5 px-4 text-slate-700">200</td>
+                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+2.00</td>
+                                    <td class="py-3.5 px-4 font-semibold text-rose-600">1/3rd (-0.67)</td>
+                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('upsc_gs1'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-5 font-semibold text-slate-900">SSC CGL Tier-1</td>
+                                    <td class="py-3.5 px-4 text-slate-700">100</td>
+                                    <td class="py-3.5 px-4 text-slate-700">200</td>
+                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+2.00</td>
+                                    <td class="py-3.5 px-4 font-semibold text-rose-600">1/4th (-0.50)</td>
+                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('ssc_cgl'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 px-5 font-semibold text-slate-900">REET (Level 1 &amp; Level 2)</td>
+                                    <td class="py-3.5 px-4 text-slate-700">150</td>
+                                    <td class="py-3.5 px-4 text-slate-700">150</td>
+                                    <td class="py-3.5 px-4 font-semibold text-emerald-700">+1.00</td>
+                                    <td class="py-3.5 px-4 text-slate-500">No Negative</td>
+                                    <td class="py-3.5 px-5 text-right"><button type="button" onclick="selectPreset('reet_level'); scrollToCalc();" class="text-xs font-bold text-indigo-600 hover:underline">Calculate &rarr;</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion Section -->
+        <section id="faq" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 border-t border-slate-200/70">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Got Questions?</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Frequently Asked Questions</h2>
+                </div>
+
+                <div class="space-y-3" id="faq-container">
+                    <!-- FAQ 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50/70 transition-colors">
+                            <span>How is negative marking calculated in RAS Prelims?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            In RAS Prelims, there are 150 questions for a maximum of 200 marks, which means each question carries <strong>200 ÷ 150 = 4/3 (≈ 1.3333) marks</strong>. RPSC deducts <strong>1/3rd</strong> of the marks allotted to a question for every wrong answer, which equals <strong>(1/3) × (4/3) = 4/9 (≈ 0.4444) marks</strong> deducted per incorrect response.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50/70 transition-colors">
+                            <span>Why does markscalc.online use exact fractions instead of rounded 1.33 and 0.44?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            If you multiply 90 correct answers by 1.33 instead of 4/3, you get 119.70 instead of the true score of 120.00—a 0.30 mark error that can decide cutoff qualification! Our calculator computes using exact fractions (<code>Correct × 4/3 − Incorrect × 4/9</code>) first and rounds the final result to 2 decimal places, matching RPSC's official evaluation method.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50/70 transition-colors">
+                            <span>What happens if RPSC deletes a question in the final answer key?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            When RPSC deletes disputed questions, the maximum marks (200) remain unchanged, and the weightage of the remaining valid questions increases proportionally (<code>200 ÷ (150 − Deleted)</code>). Simply adjust the <strong>Deleted Qs</strong> counter (0 to 20) at the top of our calculator to automatically normalize both positive and negative weights!
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50/70 transition-colors">
+                            <span>Is my exam data stored or shared anywhere?</span>
+                            <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            No. All calculations happen 100% locally inside your browser in real time. No login, roll number, or personal data is required or sent to any server.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-white font-extrabold text-lg">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white text-xs font-bold">M</span>
+                    <span>marks<span class="text-indigo-400">calc</span>.online</span>
+                </a>
+                <p class="text-xs text-slate-400 mt-2 max-w-md leading-relaxed">
+                    Fast, distraction-free negative marking &amp; score calculator built for RPSC, UPSC, SSC, and state competitive exam aspirants.
+                </p>
+                <p class="text-[11px] text-slate-500 mt-3">
+                    Disclaimer: For self-assessment and educational purposes only. Always verify final scores and cutoffs with official RPSC / exam board notifications.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-6 text-xs font-medium text-slate-300">
+                <a href="#calculator" class="hover:text-white transition-colors">RAS Prelims Calculator</a>
+                <a href="#exam-directory" class="hover:text-white transition-colors">All Exam Presets</a>
+                <a href="#marking-scheme" class="hover:text-white transition-colors">Marking Scheme</a>
+                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <span>&copy; 2026 markscalc.online. All rights reserved.</span>
+            <span>Made for Competitive Exam Aspirants</span>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * Exam Presets Configuration
+         * Uses exact rational/floating point math so fraction-based exams (like RAS Prelims 200/150)
+         * never suffer from premature rounding inaccuracies.
+         */
+        const EXAM_PRESETS = {
+            ras_prelims: {
+                id: 'ras_prelims',
+                title: 'RAS Prelims (RTS Combined Competitive Exam)',
+                board: 'RPSC • Rajasthan',
+                totalQuestions: 150,
+                maxMarks: 200,
+                proportionalMaxMarks: true,
+                posMark: 200 / 150,      // 4/3 ≈ 1.333333...
+                negRatio: 1 / 3,         // 1/3rd negative marking => 4/9 ≈ 0.444444...
+                posLabel: '+4/3 (+1.3333)',
+                negLabel: '-4/9 (-0.4444)',
+                showRpscFeatures: true,
+                isCustom: false
+            },
+            rpsc_si: {
+                id: 'rpsc_si',
+                title: 'RPSC Sub-Inspector (Paper I & Paper II)',
+                board: 'RPSC • Rajasthan',
+                totalQuestions: 100,
+                maxMarks: 200,
+                proportionalMaxMarks: true,
+                posMark: 2,
+                negRatio: 1 / 3,
+                posLabel: '+2.00',
+                negLabel: '-2/3 (-0.6667)',
+                showRpscFeatures: true,
+                isCustom: false
+            },
+            raj_cet: {
+                id: 'raj_cet',
+                title: 'Rajasthan CET (Graduation / 12th Level)',
+                board: 'RSSB • Rajasthan',
+                totalQuestions: 150,
+                maxMarks: 300,
+                proportionalMaxMarks: true,
+                posMark: 2,
+                negRatio: 0,
+                posLabel: '+2.00',
+                negLabel: '0 (No Negative)',
+                showRpscFeatures: true,
+                isCustom: false
+            },
+            upsc_gs1: {
+                id: 'upsc_gs1',
+                title: 'UPSC CSE Prelims (General Studies Paper-I)',
+                board: 'UPSC • All India',
+                totalQuestions: 100,
+                maxMarks: 200,
+                proportionalMaxMarks: true,
+                posMark: 2,
+                negRatio: 1 / 3,
+                posLabel: '+2.00',
+                negLabel: '-2/3 (-0.6667)',
+                showRpscFeatures: false,
+                isCustom: false
+            },
+            ssc_cgl: {
+                id: 'ssc_cgl',
+                title: 'SSC CGL Tier-1 Examination',
+                board: 'SSC • All India',
+                totalQuestions: 100,
+                maxMarks: 200,
+                proportionalMaxMarks: true,
+                posMark: 2,
+                negRatio: 0.25,
+                posLabel: '+2.00',
+                negLabel: '-0.50 (1/4)',
+                showRpscFeatures: false,
+                isCustom: false
+            },
+            reet_level: {
+                id: 'reet_level',
+                title: 'REET (Level 1 & Level 2 Eligibility)',
+                board: 'RBSE • Rajasthan',
+                totalQuestions: 150,
+                maxMarks: 150,
+                proportionalMaxMarks: true,
+                posMark: 1,
+                negRatio: 0,
+                posLabel: '+1.00',
+                negLabel: '0 (No Negative)',
+                showRpscFeatures: false,
+                isCustom: false
+            },
+            custom: {
+                id: 'custom',
+                title: 'Custom Exam Marking Scheme',
+                board: 'Custom Mode',
+                totalQuestions: 100,
+                maxMarks: 200,
+                proportionalMaxMarks: false,
+                posMark: 2,
+                negRatio: 0.25,
+                posLabel: '+2.00',
+                negLabel: '-0.50',
+                showRpscFeatures: false,
+                isCustom: true
+            }
+        };
+
+        // Current active state
+        let state = {
+            presetKey: 'ras_prelims',
+            baseQuestions: 150,
+            deletedQuestions: 0,
+            validQuestions: 150,
+            maxMarks: 200,
+            posMark: 200 / 150,
+            negMark: (200 / 150) * (1 / 3),
+            negRatio: 1 / 3,
+            proportionalMaxMarks: true,
+            isTotalLocked: true,
+            correct: 0,
+            incorrect: 0,
+            fifthOptionEnabled: false,
+            blankQuestions: 0
+        };
+
+        // DOM References
+        const elInputTotal = document.getElementById('input-total');
+        const elInputDeleted = document.getElementById('input-deleted');
+        const elInputCorrect = document.getElementById('input-correct');
+        const elInputIncorrect = document.getElementById('input-incorrect');
+        const elInputBlank = document.getElementById('input-blank');
+        const elWarning = document.getElementById('validation-warning');
+        const elWarningText = document.getElementById('validation-text');
+
+        /**
+         * Select an exam preset and update UI & calculations
+         */
+        function selectPreset(key) {
+            const preset = EXAM_PRESETS[key] || EXAM_PRESETS.ras_prelims;
+            state.presetKey = preset.id;
+            state.baseQuestions = preset.totalQuestions;
+            state.deletedQuestions = 0;
+            state.validQuestions = preset.totalQuestions;
+            state.maxMarks = preset.maxMarks;
+            state.posMark = preset.posMark;
+            state.negRatio = preset.negRatio;
+            state.negMark = preset.posMark * preset.negRatio;
+            state.proportionalMaxMarks = preset.proportionalMaxMarks;
+
+            // Sync dropdown in navbar
+            const navSelect = document.getElementById('nav-exam-select');
+            if (navSelect) navSelect.value = preset.id;
+
+            // Update header labels
+            document.getElementById('exam-title').textContent = preset.title;
+            document.getElementById('exam-board-tag').textContent = preset.board;
+            document.getElementById('badge-max-marks').textContent = preset.maxMarks;
+
+            // Reset Deleted Qs & Total Qs inputs
+            elInputTotal.value = state.baseQuestions;
+            elInputDeleted.value = 0;
+
+            // Show/Hide RPSC-specific controls & Cutoff Gauge
+            document.getElementById('fifth-option-wrapper').classList.toggle('hidden', !preset.showRpscFeatures);
+            document.getElementById('cutoff-gauge-card').classList.toggle('hidden', preset.id !== 'ras_prelims');
+
+            // Toggle Custom Rules Panel
+            const customPanel = document.getElementById('custom-rules-panel');
+            if (preset.isCustom) {
+                customPanel.classList.remove('hidden');
+                applyCustomRules(false);
+            } else {
+                customPanel.classList.add('hidden');
+                updateWeightLabels(preset.posLabel, preset.negLabel);
+            }
+
+            // Highlight active pill
+            document.querySelectorAll('.preset-pill').forEach(btn => {
+                const isSelected = btn.getAttribute('data-preset') === key;
+                if (isSelected) {
+                    btn.className = 'preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all border bg-indigo-600 text-white border-indigo-600 shadow-sm flex items-center gap-2';
+                } else {
+                    btn.className = 'preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600 flex items-center gap-1.5';
+                }
+            });
+
+            validateAndClampAttempts('correct');
+            recalculate();
+        }
+
+        /**
+         * Update positive/negative weight badges across header and inputs
+         */
+        function updateWeightLabels(customPosLabel = null, customNegLabel = null) {
+            const posDec = formatNumber(state.posMark, 4);
+            const negDec = formatNumber(state.negMark, 4);
+
+            document.getElementById('badge-pos-marks').textContent = customPosLabel || `+${posDec}`;
+            document.getElementById('badge-neg-marks').textContent = customNegLabel || (state.negMark === 0 ? '0 (None)' : `-${negDec}`);
+            document.getElementById('hint-pos-mark').textContent = `+${posDec}`;
+            document.getElementById('hint-neg-mark').textContent = state.negMark === 0 ? '0' : `-${negDec}`;
+            document.getElementById('valid-q-subtitle').textContent = `${state.validQuestions} Valid Qs`;
+        }
+
+        /**
+         * Apply custom user rules when in Custom Mode
+         */
+        function applyCustomRules(shouldRecalc = true) {
+            const customPos = parseFloat(document.getElementById('custom-pos').value) || 1;
+            const customNegRatio = parseFloat(document.getElementById('custom-neg-ratio').value) || 0;
+            const customTotalQ = Math.max(1, Math.min(500, parseInt(document.getElementById('custom-total-q').value, 10) || 100));
+
+            state.baseQuestions = customTotalQ;
+            state.deletedQuestions = Math.min(state.deletedQuestions, Math.max(0, customTotalQ - 1));
+            state.validQuestions = state.baseQuestions - state.deletedQuestions;
+            state.posMark = Math.max(0.01, customPos);
+            state.negRatio = customNegRatio;
+            state.negMark = state.posMark * state.negRatio;
+            state.maxMarks = Number((state.validQuestions * state.posMark).toFixed(2));
+
+            elInputTotal.value = state.baseQuestions;
+            elInputDeleted.value = state.deletedQuestions;
+            document.getElementById('badge-max-marks').textContent = state.maxMarks;
+            updateWeightLabels();
+
+            if (shouldRecalc) {
+                validateAndClampAttempts('correct');
+                recalculate();
+            }
+        }
+
+        /**
+         * Deleted Questions Stepper & Input Handler (RPSC Normalization)
+         */
+        function stepDeleted(delta) {
+            const current = parseInt(elInputDeleted.value, 10) || 0;
+            const next = Math.max(0, Math.min(20, current + delta));
+            elInputDeleted.value = next;
+            handleDeletedInput();
+        }
+
+        function handleDeletedInput() {
+            let del = parseInt(elInputDeleted.value, 10);
+            if (isNaN(del) || del < 0) del = 0;
+            if (del > 20) del = 20;
+            if (del >= state.baseQuestions) del = state.baseQuestions - 1;
+
+            elInputDeleted.value = del;
+            state.deletedQuestions = del;
+            state.validQuestions = state.baseQuestions - del;
+
+            // Recompute normalized per-question weight
+            if (state.proportionalMaxMarks) {
+                state.posMark = state.maxMarks / state.validQuestions;
+                state.negMark = state.posMark * state.negRatio;
+            } else {
+                state.maxMarks = Number((state.validQuestions * state.posMark).toFixed(2));
+                document.getElementById('badge-max-marks').textContent = state.maxMarks;
+            }
+
+            updateWeightLabels();
+            validateAndClampAttempts('correct');
+            recalculate();
+        }
+
+        /**
+         * Toggle lock on Base Paper Questions
+         */
+        function toggleTotalLock() {
+            state.isTotalLocked = !state.isTotalLocked;
+            const lockClosed = document.getElementById('lock-icon-closed');
+            const lockOpen = document.getElementById('lock-icon-open');
+
+            if (state.isTotalLocked) {
+                elInputTotal.setAttribute('readonly', true);
+                elInputTotal.classList.add('bg-slate-100', 'text-slate-700');
+                elInputTotal.classList.remove('bg-white', 'text-indigo-700', 'border-indigo-400');
+                lockClosed.classList.remove('hidden');
+                lockOpen.classList.add('hidden');
+            } else {
+                elInputTotal.removeAttribute('readonly');
+                elInputTotal.classList.remove('bg-slate-100', 'text-slate-700');
+                elInputTotal.classList.add('bg-white', 'text-indigo-700', 'border-indigo-400');
+                lockClosed.classList.add('hidden');
+                lockOpen.classList.remove('hidden');
+                elInputTotal.focus();
+                showToast('Base Paper Questions unlocked');
+            }
+        }
+
+        elInputTotal.addEventListener('input', () => {
+            let val = parseInt(elInputTotal.value, 10);
+            if (isNaN(val) || val < 1) val = 1;
+            if (val > 500) val = 500;
+            state.baseQuestions = val;
+            handleDeletedInput();
+        });
+
+        /**
+         * Optional RPSC 5th Option ('E') Panel Toggle & Stepper
+         */
+        function toggleFifthOptionPanel() {
+            const enabled = document.getElementById('toggle-fifth-option').checked;
+            state.fifthOptionEnabled = enabled;
+            document.getElementById('fifth-option-panel').classList.toggle('hidden', !enabled);
+            if (!enabled) {
+                elInputBlank.value = '';
+                state.blankQuestions = 0;
+            }
+            recalculate();
+        }
+
+        function stepBlank(delta) {
+            const cur = parseInt(elInputBlank.value, 10) || 0;
+            const next = Math.max(0, cur + delta);
+            elInputBlank.value = next === 0 ? '' : next;
+            recalculate();
+        }
+
+        /**
+         * Stepper (+/-) button handler for Correct & Incorrect
+         */
+        function stepInput(field, delta) {
+            const inputEl = field === 'correct' ? elInputCorrect : elInputIncorrect;
+            const currentVal = parseInt(inputEl.value, 10) || 0;
+            const nextVal = Math.max(0, currentVal + delta);
+            inputEl.value = nextVal === 0 ? '' : nextVal;
+            handleAttemptInput(field);
+        }
+
+        function handleAttemptInput(changedField) {
+            validateAndClampAttempts(changedField);
+            recalculate();
+        }
+
+        /**
+         * Prevent negative values and ensure Correct + Incorrect <= Valid Questions
+         */
+        function validateAndClampAttempts(changedField) {
+            let correct = Math.max(0, parseInt(elInputCorrect.value, 10) || 0);
+            let incorrect = Math.max(0, parseInt(elInputIncorrect.value, 10) || 0);
+            const validTotal = state.validQuestions;
+
+            if (correct + incorrect > validTotal) {
+                elWarning.classList.remove('hidden');
+                elWarningText.textContent = `Total attempts (${correct + incorrect}) cannot exceed Valid Questions (${validTotal}). Auto-adjusted.`;
+                if (changedField === 'correct') {
+                    correct = Math.max(0, validTotal - incorrect);
+                    elInputCorrect.value = correct === 0 ? '' : correct;
+                } else {
+                    incorrect = Math.max(0, validTotal - correct);
+                    elInputIncorrect.value = incorrect === 0 ? '' : incorrect;
+                }
+            } else {
+                elWarning.classList.add('hidden');
+            }
+
+            state.correct = correct;
+            state.incorrect = incorrect;
+        }
+
+        /**
+         * Core Calculation Engine & UI Updater
+         */
+        function recalculate() {
+            const { correct, incorrect, validQuestions, baseQuestions, posMark, negMark, maxMarks } = state;
+            const attempted = correct + incorrect;
+            const unattempted = Math.max(0, validQuestions - attempted);
+
+            // Handle optional RPSC 5th option ('E') blank penalty check
+            let blankPenaltyCount = 0;
+            if (state.fifthOptionEnabled) {
+                let rawBlank = Math.max(0, parseInt(elInputBlank.value, 10) || 0);
+                if (rawBlank > unattempted) {
+                    rawBlank = unattempted;
+                    elInputBlank.value = rawBlank === 0 ? '' : rawBlank;
+                }
+                state.blankQuestions = rawBlank;
+
+                const threshold10Pct = Math.floor(baseQuestions * 0.10);
+                const statusEl = document.getElementById('fifth-option-status');
+                if (rawBlank > threshold10Pct) {
+                    // RPSC deducts 1/3rd of question marks for blank questions exceeding 10%
+                    blankPenaltyCount = rawBlank - threshold10Pct;
+                    statusEl.innerHTML = `<span class="text-rose-700 font-bold">Penalty Active:</span> ${rawBlank} blank Qs exceeds 10% limit (${threshold10Pct} Qs). Deducting 1/3rd mark on <strong>${blankPenaltyCount}</strong> excess blank Qs.`;
+                } else {
+                    blankPenaltyCount = 0;
+                    statusEl.innerHTML = `<span class="text-emerald-700 font-semibold">Within 10% Buffer:</span> ${rawBlank} blank Qs (up to ${threshold10Pct} blank Qs allowed before penalty; >10% triggers disqualification risk).`;
+                }
+            }
+
+            // Exact floating point arithmetic
+            const positiveMarks = correct * posMark;
+            const wrongMarks = incorrect * negMark;
+            const blankPenaltyMarks = blankPenaltyCount * (posMark * (1 / 3));
+            const totalNegativeMarks = wrongMarks + blankPenaltyMarks;
+            const netScore = positiveMarks - totalNegativeMarks;
+
+            // Percentages
+            const accuracy = attempted > 0 ? (correct / attempted) * 100 : 0;
+            const attemptRate = validQuestions > 0 ? (attempted / validQuestions) * 100 : 0;
+            const scorePercent = maxMarks > 0 ? (netScore / maxMarks) * 100 : 0;
+
+            // Update Input Badges
+            document.getElementById('live-pos-badge').textContent = `+${positiveMarks.toFixed(2)}`;
+            document.getElementById('live-neg-badge').textContent = `-${totalNegativeMarks.toFixed(2)}`;
+
+            // Update Attempt Stats
+            document.getElementById('stat-attempted').textContent = attempted;
+            document.getElementById('stat-unattempted').textContent = unattempted;
+            document.getElementById('stat-attempt-rate').textContent = `${attemptRate.toFixed(1)}%`;
+
+            // Update Scorecard Results (both 2-decimal RPSC rounded & 4-decimal exact)
+            const elNetScore = document.getElementById('result-net-score');
+            elNetScore.textContent = netScore.toFixed(2);
+            if (netScore < 0) {
+                elNetScore.classList.remove('text-slate-900');
+                elNetScore.classList.add('text-rose-600');
+            } else {
+                elNetScore.classList.add('text-slate-900');
+                elNetScore.classList.remove('text-rose-600');
+            }
+
+            document.getElementById('result-max-marks').textContent = maxMarks;
+            document.getElementById('score-percentage-pill').textContent = `${scorePercent.toFixed(2)}% Marks`;
+            document.getElementById('result-four-decimal').textContent = `Exact: ${netScore.toFixed(4)}`;
+
+            document.getElementById('result-positive').textContent = `+${positiveMarks.toFixed(2)}`;
+            document.getElementById('result-negative').textContent = `-${totalNegativeMarks.toFixed(2)}`;
+
+            document.getElementById('result-pos-formula').textContent = `${correct} × ${formatNumber(posMark, 4)}`;
+            document.getElementById('result-neg-formula').textContent = blankPenaltyCount > 0
+                ? `${incorrect} wrong + ${blankPenaltyCount} blank`
+                : `${incorrect} × ${formatNumber(negMark, 4)}`;
+
+            // Exact fraction note for RAS Prelims
+            const elFractionNote = document.getElementById('result-exact-fraction');
+            if (state.presetKey === 'ras_prelims' && state.deletedQuestions === 0 && state.baseQuestions === 150 && blankPenaltyCount === 0) {
+                const numerator = (correct * 12) - (incorrect * 4);
+                elFractionNote.textContent = `Fraction: ${numerator}/9`;
+            } else if (state.deletedQuestions > 0) {
+                elFractionNote.textContent = `${state.deletedQuestions} Q(s) deleted`;
+            } else {
+                elFractionNote.textContent = `${validQuestions} valid Qs`;
+            }
+
+            // Accuracy & Visual Progress Bar
+            document.getElementById('result-accuracy').textContent = `${accuracy.toFixed(1)}%`;
+            const pctRight = validQuestions > 0 ? (correct / validQuestions) * 100 : 0;
+            const pctWrong = validQuestions > 0 ? (incorrect / validQuestions) * 100 : 0;
+            const pctLeft = Math.max(0, 100 - pctRight - pctWrong);
+
+            document.getElementById('bar-correct').style.width = `${pctRight}%`;
+            document.getElementById('bar-incorrect').style.width = `${pctWrong}%`;
+            document.getElementById('bar-unattempted').style.width = `${pctLeft}%`;
+
+            document.getElementById('legend-right').textContent = correct;
+            document.getElementById('legend-wrong').textContent = incorrect;
+            document.getElementById('legend-left').textContent = unattempted;
+
+            // Update RAS Prelims Historical Cutoff Gauge
+            if (state.presetKey === 'ras_prelims') {
+                const clampedPct = Math.max(0, Math.min(100, (netScore / 200) * 100));
+                document.getElementById('cutoff-user-marker').style.width = `${clampedPct}%`;
+                const statusBadge = document.getElementById('cutoff-status-badge');
+
+                if (attempted === 0) {
+                    statusBadge.textContent = 'Awaiting Score';
+                    statusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600';
+                } else if (netScore >= 102) {
+                    statusBadge.textContent = 'Strong Safe Zone (102+)';
+                    statusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700';
+                } else if (netScore >= 85) {
+                    statusBadge.textContent = 'Competitive Gen/OBC Range';
+                    statusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700';
+                } else if (netScore >= 75) {
+                    statusBadge.textContent = 'Reserved / Borderline Zone';
+                    statusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800';
+                } else {
+                    statusBadge.textContent = 'Below Past Cutoff Refs';
+                    statusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700';
+                }
+            }
+        }
+
+        /**
+         * Explicit Calculate button feedback & mobile scroll to result card
+         */
+        function calculateAndHighlight() {
+            recalculate();
+            const dashboard = document.getElementById('results-dashboard');
+            dashboard.classList.add('ring-4', 'ring-indigo-500/20');
+            setTimeout(() => {
+                dashboard.classList.remove('ring-4', 'ring-indigo-500/20');
+            }, 600);
+
+            if (window.innerWidth < 1024) {
+                dashboard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            showToast('Score updated!');
+        }
+
+        /**
+         * Reset inputs to zero
+         */
+        function resetCalculator() {
+            elInputCorrect.value = '';
+            elInputIncorrect.value = '';
+            elInputBlank.value = '';
+            elInputDeleted.value = 0;
+            state.correct = 0;
+            state.incorrect = 0;
+            state.blankQuestions = 0;
+            handleDeletedInput();
+            elWarning.classList.add('hidden');
+            elInputCorrect.focus();
+            showToast('Calculator reset');
+        }
+
+        /**
+         * Copy formatted scorecard text to clipboard
+         */
+        function copyResultSummary() {
+            const examName = document.getElementById('exam-title').textContent;
+            const netScore = document.getElementById('result-net-score').textContent;
+            const exactFour = document.getElementById('result-four-decimal').textContent;
+            const maxMarks = state.maxMarks;
+            const pos = document.getElementById('result-positive').textContent;
+            const neg = document.getElementById('result-negative').textContent;
+            const acc = document.getElementById('result-accuracy').textContent;
+            const unattempted = Math.max(0, state.validQuestions - (state.correct + state.incorrect));
+
+            const lines = [
+                `📊 *${examName} — Scorecard*`,
+                `✅ Correct: ${state.correct} (${pos})`,
+                `❌ Incorrect: ${state.incorrect} (${neg})`,
+                `⚪ Unattempted: ${unattempted}`,
+                state.deletedQuestions > 0 ? `🗑️ Deleted Qs Normalized: ${state.deletedQuestions}` : null,
+                `🎯 Accuracy: ${acc}`,
+                `🏆 *Net Score: ${netScore} / ${maxMarks}* (${exactFour})`,
+                `Calculated via https://markscalc.online`
+            ].filter(Boolean);
+
+            const summaryText = lines.join('\n');
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = summaryText;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Scorecard copied! Ready to paste in WhatsApp/Telegram.');
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+
+        /**
+         * Helper: Format numbers cleanly without trailing zeroes if integer
+         */
+        function formatNumber(num, decimals = 2) {
+            return Number.isInteger(num) ? num.toString() : num.toFixed(decimals);
+        }
+
+        /**
+         * Helper: Non-intrusive toast notification
+         */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2600);
+        }
+
+        /**
+         * Helper: Smooth scroll to calculator
+         */
+        function scrollToCalc() {
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /**
+         * FAQ Accordion Toggle
+         */
+        function toggleFaq(buttonEl) {
+            const answerEl = buttonEl.nextElementSibling;
+            const chevronEl = buttonEl.querySelector('.faq-chevron');
+            const isHidden = answerEl.classList.contains('hidden');
+
+            // Close others for clean single-open accordion feel
+            document.querySelectorAll('.faq-answer').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.faq-chevron').forEach(el => el.classList.remove('rotate-180'));
+
+            if (isHidden) {
+                answerEl.classList.remove('hidden');
+                chevronEl.classList.add('rotate-180');
+            }
+        }
+
+        /**
+         * Mobile Menu Toggle
+         */
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Initialize default RAS Prelims state on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            selectPreset('ras_prelims');
+        });
+    </script>
+</body>
+</html>
