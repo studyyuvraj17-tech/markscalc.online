@@ -150,7 +150,7 @@
                     </select>
                     <svg class="w-3.5 h-3.5 text-slate-500 absolute right-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </div>
-                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
             </div>
@@ -299,7 +299,7 @@
                                     <div class="flex items-center gap-1.5">
                                         <button type="button" onclick="stepDeleted(-1)" aria-label="Decrease deleted questions"
                                             class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 text-slate-700 font-bold text-sm flex items-center justify-center transition-colors">−</button>
-                                        <input type="number" id="input-deleted" inputmode="numeric" min="0" max="20" value="0"
+                                        <input type="number" id="input-deleted" inputmode="numeric" min="0" max="500" value="0"
                                             oninput="handleDeletedInput()"
                                             class="w-12 text-center py-1.5 px-1 rounded-xl font-extrabold text-sm bg-white text-slate-900 border border-slate-200 focus:border-indigo-500 focus:outline-none">
                                         <button type="button" onclick="stepDeleted(1)" aria-label="Increase deleted questions"
@@ -372,14 +372,14 @@
                                 </div>
                             </div>
 
-                            <!-- Optional RPSC 5th Option ('E') Rule Toggle & Input -->
+                            <!-- Optional Rajasthan OMR 5th-option rule toggle & input -->
                             <div id="fifth-option-wrapper" class="rounded-2xl bg-slate-50 border border-slate-200/90 p-3.5 sm:p-4">
                                 <div class="flex items-center justify-between gap-3">
                                     <div class="flex items-center gap-2.5">
                                         <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 font-extrabold text-xs flex items-center justify-center shrink-0">E</span>
                                         <div>
-                                            <span class="text-xs sm:text-sm font-bold text-slate-800 block">RPSC 5th Option ('E') Blank Check</span>
-                                            <span class="text-[11px] text-slate-500">Optional: Check penalty if Option 'E' wasn't darkened</span>
+                                            <span class="text-xs sm:text-sm font-bold text-slate-800 block">Rajasthan OMR 5th Option ('E' / '5') Check</span>
+                                            <span class="text-[11px] text-slate-500">For applicable exams: check fully unmarked questions</span>
                                         </div>
                                     </div>
                                     <label class="relative inline-flex items-center cursor-pointer shrink-0">
@@ -403,7 +403,7 @@
                                         </div>
                                     </div>
                                     <p id="fifth-option-status" class="text-[11px] text-slate-500 bg-white px-3 py-2 rounded-xl border border-slate-200/70">
-                                        Under RPSC rules, 1/3rd penalty applies for every blank question above 10% of paper (or per blank question as notified).
+                                        For applicable Rajasthan OMR exams, every question with no option marked attracts a 1/3-mark deduction. More than 10% fully unmarked questions can lead to disqualification. Check the current exam notification.
                                     </p>
                                 </div>
                             </div>
@@ -900,7 +900,7 @@
             },
             rpsc_si: {
                 id: 'rpsc_si',
-                title: 'RPSC Sub-Inspector (Paper I & Paper II)',
+                title: 'RPSC Sub-Inspector (Per Paper)',
                 board: 'RPSC • Rajasthan',
                 totalQuestions: 100,
                 maxMarks: 200,
@@ -999,7 +999,8 @@
             correct: 0,
             incorrect: 0,
             fifthOptionEnabled: false,
-            blankQuestions: 0
+            blankQuestions: 0,
+            disqualified: false
         };
 
         // DOM References
@@ -1025,6 +1026,20 @@
             state.negRatio = preset.negRatio;
             state.negMark = preset.posMark * preset.negRatio;
             state.proportionalMaxMarks = preset.proportionalMaxMarks;
+
+            // A new exam starts with a clean answer sheet. Do not carry attempts or
+            // an enabled OMR blank-question check from the previous preset.
+            state.correct = 0;
+            state.incorrect = 0;
+            state.blankQuestions = 0;
+            state.fifthOptionEnabled = false;
+            state.disqualified = false;
+            elInputCorrect.value = '';
+            elInputIncorrect.value = '';
+            elInputBlank.value = '';
+            document.getElementById('toggle-fifth-option').checked = false;
+            document.getElementById('fifth-option-panel').classList.add('hidden');
+            elWarning.classList.add('hidden');
 
             // Sync dropdown in navbar
             const navSelect = document.getElementById('nav-exam-select');
@@ -1085,9 +1100,12 @@
          * Apply custom user rules when in Custom Mode
          */
         function applyCustomRules(shouldRecalc = true) {
-            const customPos = parseFloat(document.getElementById('custom-pos').value) || 1;
-            const customNegRatio = parseFloat(document.getElementById('custom-neg-ratio').value) || 0;
-            const customTotalQ = Math.max(1, Math.min(500, parseInt(document.getElementById('custom-total-q').value, 10) || 100));
+            const rawPos = Number.parseFloat(document.getElementById('custom-pos').value);
+            const rawRatio = Number.parseFloat(document.getElementById('custom-neg-ratio').value);
+            const rawTotal = Number.parseInt(document.getElementById('custom-total-q').value, 10);
+            const customPos = Number.isFinite(rawPos) && rawPos > 0 ? Math.max(0.01, rawPos) : 1;
+            const customNegRatio = Number.isFinite(rawRatio) ? Math.max(0, Math.min(1, rawRatio)) : 0.25;
+            const customTotalQ = Number.isFinite(rawTotal) ? Math.max(1, Math.min(500, rawTotal)) : 100;
 
             state.baseQuestions = customTotalQ;
             state.deletedQuestions = Math.min(state.deletedQuestions, Math.max(0, customTotalQ - 1));
@@ -1113,7 +1131,7 @@
          */
         function stepDeleted(delta) {
             const current = parseInt(elInputDeleted.value, 10) || 0;
-            const next = Math.max(0, Math.min(20, current + delta));
+            const next = Math.max(0, Math.min(state.baseQuestions - 1, current + delta));
             elInputDeleted.value = next;
             handleDeletedInput();
         }
@@ -1121,7 +1139,6 @@
         function handleDeletedInput() {
             let del = parseInt(elInputDeleted.value, 10);
             if (isNaN(del) || del < 0) del = 0;
-            if (del > 20) del = 20;
             if (del >= state.baseQuestions) del = state.baseQuestions - 1;
 
             elInputDeleted.value = del;
@@ -1179,12 +1196,16 @@
          * Optional RPSC 5th Option ('E') Panel Toggle & Stepper
          */
         function toggleFifthOptionPanel() {
-            const enabled = document.getElementById('toggle-fifth-option').checked;
+            const checkbox = document.getElementById('toggle-fifth-option');
+            const preset = EXAM_PRESETS[state.presetKey];
+            const enabled = Boolean(preset && preset.showRpscFeatures && checkbox.checked);
+            checkbox.checked = enabled;
             state.fifthOptionEnabled = enabled;
             document.getElementById('fifth-option-panel').classList.toggle('hidden', !enabled);
             if (!enabled) {
                 elInputBlank.value = '';
                 state.blankQuestions = 0;
+                state.disqualified = false;
             }
             recalculate();
         }
@@ -1218,22 +1239,31 @@
         function validateAndClampAttempts(changedField) {
             let correct = Math.max(0, parseInt(elInputCorrect.value, 10) || 0);
             let incorrect = Math.max(0, parseInt(elInputIncorrect.value, 10) || 0);
-            const validTotal = state.validQuestions;
+            const validTotal = Math.max(0, state.validQuestions);
+            const originalTotal = correct + incorrect;
 
-            if (correct + incorrect > validTotal) {
+            if (originalTotal > validTotal) {
                 elWarning.classList.remove('hidden');
-                elWarningText.textContent = `Total attempts (${correct + incorrect}) cannot exceed Valid Questions (${validTotal}). Auto-adjusted.`;
+                elWarningText.textContent = `Total attempts (${originalTotal}) cannot exceed Valid Questions (${validTotal}). Auto-adjusted.`;
+
+                // Preserve the field the user did not just edit, but cap it first.
+                // This also guarantees correctness after deleted-question changes.
                 if (changedField === 'correct') {
-                    correct = Math.max(0, validTotal - incorrect);
-                    elInputCorrect.value = correct === 0 ? '' : correct;
+                    incorrect = Math.min(incorrect, validTotal);
+                    correct = Math.min(correct, validTotal - incorrect);
+                } else if (changedField === 'incorrect') {
+                    correct = Math.min(correct, validTotal);
+                    incorrect = Math.min(incorrect, validTotal - correct);
                 } else {
-                    incorrect = Math.max(0, validTotal - correct);
-                    elInputIncorrect.value = incorrect === 0 ? '' : incorrect;
+                    correct = Math.min(correct, validTotal);
+                    incorrect = Math.min(incorrect, validTotal - correct);
                 }
             } else {
                 elWarning.classList.add('hidden');
             }
 
+            elInputCorrect.value = correct === 0 ? '' : correct;
+            elInputIncorrect.value = incorrect === 0 ? '' : incorrect;
             state.correct = correct;
             state.incorrect = incorrect;
         }
@@ -1246,26 +1276,31 @@
             const attempted = correct + incorrect;
             const unattempted = Math.max(0, validQuestions - attempted);
 
-            // Handle optional RPSC 5th option ('E') blank penalty check
+            // Applicable Rajasthan OMR rule: a question with no bubble marked at all
+            // attracts a 1/3-mark deduction. More than 10% such questions means disqualification.
             let blankPenaltyCount = 0;
+            state.disqualified = false;
             if (state.fifthOptionEnabled) {
                 let rawBlank = Math.max(0, parseInt(elInputBlank.value, 10) || 0);
-                if (rawBlank > unattempted) {
-                    rawBlank = unattempted;
-                    elInputBlank.value = rawBlank === 0 ? '' : rawBlank;
-                }
+                rawBlank = Math.min(rawBlank, unattempted);
+                elInputBlank.value = rawBlank === 0 ? '' : rawBlank;
                 state.blankQuestions = rawBlank;
 
                 const threshold10Pct = Math.floor(baseQuestions * 0.10);
                 const statusEl = document.getElementById('fifth-option-status');
-                if (rawBlank > threshold10Pct) {
-                    // RPSC deducts 1/3rd of question marks for blank questions exceeding 10%
-                    blankPenaltyCount = rawBlank - threshold10Pct;
-                    statusEl.innerHTML = `<span class="text-rose-700 font-bold">Penalty Active:</span> ${rawBlank} blank Qs exceeds 10% limit (${threshold10Pct} Qs). Deducting 1/3rd mark on <strong>${blankPenaltyCount}</strong> excess blank Qs.`;
+                blankPenaltyCount = rawBlank;
+                state.disqualified = rawBlank > threshold10Pct;
+
+                if (state.disqualified) {
+                    statusEl.innerHTML = `<span class="text-rose-700 font-bold">Disqualification threshold exceeded:</span> ${rawBlank} fully unmarked questions; the limit is ${threshold10Pct} (${threshold10Pct} is 10% of ${baseQuestions}). A 1/3-mark deduction applies to <strong>all ${rawBlank}</strong> fully unmarked questions.`;
+                } else if (rawBlank > 0) {
+                    statusEl.innerHTML = `<span class="text-amber-700 font-bold">Blank-question penalty:</span> ${rawBlank} fully unmarked questions. A 1/3-mark deduction applies to each. The disqualification threshold is more than ${threshold10Pct} fully unmarked questions.`;
                 } else {
-                    blankPenaltyCount = 0;
-                    statusEl.innerHTML = `<span class="text-emerald-700 font-semibold">Within 10% Buffer:</span> ${rawBlank} blank Qs (up to ${threshold10Pct} blank Qs allowed before penalty; >10% triggers disqualification risk).`;
+                    statusEl.innerHTML = `<span class="text-emerald-700 font-semibold">No fully blank questions:</span> No blank-question deduction. More than ${threshold10Pct} fully unmarked questions would trigger disqualification.`;
                 }
+            } else {
+                state.blankQuestions = 0;
+                elInputBlank.value = '';
             }
 
             // Exact floating point arithmetic
@@ -1343,7 +1378,10 @@
                 document.getElementById('cutoff-user-marker').style.width = `${clampedPct}%`;
                 const statusBadge = document.getElementById('cutoff-status-badge');
 
-                if (attempted === 0) {
+                if (state.disqualified) {
+                    statusBadge.textContent = 'Disqualified: OMR blank limit';
+                    statusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700';
+                } else if (attempted === 0) {
                     statusBadge.textContent = 'Awaiting Score';
                     statusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600';
                 } else if (netScore >= 102) {
@@ -1390,6 +1428,7 @@
             state.correct = 0;
             state.incorrect = 0;
             state.blankQuestions = 0;
+            state.disqualified = false;
             handleDeletedInput();
             elWarning.classList.add('hidden');
             elInputCorrect.focus();
@@ -1399,7 +1438,7 @@
         /**
          * Copy formatted scorecard text to clipboard
          */
-        function copyResultSummary() {
+        async function copyResultSummary() {
             const examName = document.getElementById('exam-title').textContent;
             const netScore = document.getElementById('result-net-score').textContent;
             const exactFour = document.getElementById('result-four-decimal').textContent;
@@ -1414,6 +1453,8 @@
                 `✅ Correct: ${state.correct} (${pos})`,
                 `❌ Incorrect: ${state.incorrect} (${neg})`,
                 `⚪ Unattempted: ${unattempted}`,
+                state.fifthOptionEnabled ? `⬜ Completely unmarked: ${state.blankQuestions}` : null,
+                state.disqualified ? `⛔ OMR status: Disqualified (more than 10% fully unmarked)` : null,
                 state.deletedQuestions > 0 ? `🗑️ Deleted Qs Normalized: ${state.deletedQuestions}` : null,
                 `🎯 Accuracy: ${acc}`,
                 `🏆 *Net Score: ${netScore} / ${maxMarks}* (${exactFour})`,
@@ -1422,20 +1463,24 @@
 
             const summaryText = lines.join('\n');
 
-            const tempTextarea = document.createElement('textarea');
-            tempTextarea.value = summaryText;
-            tempTextarea.style.position = 'fixed';
-            tempTextarea.style.opacity = '0';
-            document.body.appendChild(tempTextarea);
-            tempTextarea.select();
-
             try {
-                document.execCommand('copy');
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(summaryText);
+                } else {
+                    const tempTextarea = document.createElement('textarea');
+                    tempTextarea.value = summaryText;
+                    tempTextarea.setAttribute('readonly', '');
+                    tempTextarea.style.position = 'fixed';
+                    tempTextarea.style.opacity = '0';
+                    document.body.appendChild(tempTextarea);
+                    tempTextarea.select();
+                    const copied = document.execCommand('copy');
+                    document.body.removeChild(tempTextarea);
+                    if (!copied) throw new Error('Clipboard copy command was rejected');
+                }
                 showToast('Scorecard copied! Ready to paste in WhatsApp/Telegram.');
             } catch (err) {
-                showToast('Unable to copy automatically.');
-            } finally {
-                document.body.removeChild(tempTextarea);
+                showToast('Unable to copy automatically. Please select and copy the scorecard manually.');
             }
         }
 
@@ -1495,13 +1540,16 @@
          */
         document.getElementById('mobile-menu-btn').addEventListener('click', () => {
             const menu = document.getElementById('mobile-menu');
+            const isExpanded = document.getElementById('mobile-menu-btn').getAttribute('aria-expanded') === 'true';
             menu.classList.toggle('hidden');
+            document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', String(!isExpanded));
         });
 
         // Close mobile menu when clicking a link
         document.querySelectorAll('#mobile-menu a').forEach(link => {
             link.addEventListener('click', () => {
                 document.getElementById('mobile-menu').classList.add('hidden');
+                document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
             });
         });
 
