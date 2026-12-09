@@ -270,7 +270,7 @@
                         RPSC Sub-Inspector
                     </button>
                     <button type="button" data-preset="raj_cet" onclick="selectPreset('raj_cet')" class="preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
-                        Rajasthan CET
+                        Rajasthan CET (Graduation)
                     </button>
                     <button type="button" data-preset="upsc_gs1" onclick="selectPreset('upsc_gs1')" class="preset-pill shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all border bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600">
                         UPSC CSE (GS-I)
@@ -990,15 +990,15 @@
             },
             raj_cet: {
                 id: 'raj_cet',
-                title: 'Rajasthan CET (Graduation / 12th Level)',
+                title: 'Rajasthan CET (Graduation Level)',
                 board: 'RSSB • Rajasthan',
                 totalQuestions: 150,
                 maxMarks: 300,
                 proportionalMaxMarks: true,
                 posMark: 2,
-                negRatio: 0,
+                negRatio: 1 / 3,
                 posLabel: '+2.00',
-                negLabel: '0 (No Negative)',
+                negLabel: '-2/3 (-0.6667)',
                 showRpscFeatures: true,
                 isCustom: false
             },
