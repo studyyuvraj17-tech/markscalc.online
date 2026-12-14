@@ -1,0 +1,7 @@
+/assets/calculator-d806a39f.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/calculator-c7e62a8b.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

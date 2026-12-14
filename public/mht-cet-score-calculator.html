@@ -9,6 +9,7 @@
     <meta property="og:title" content="MHT CET Score Calculator 2026 – PCM &amp; PCB">
     <meta property="og:description" content="Calculate subject-wise MHT CET marks out of 200.">
     <meta property="og:url" content="https://markscalc.online/mht-cet-score-calculator.html">
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,95 +37,7 @@
             }
         }
     </script>
-    <style>
-        /* Remove default number input spin buttons for cleaner custom stepper UX */
-        input[type="number"]::-webkit-inner-spin-button,
-        input[type="number"]::-webkit-outer-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        input[type="number"] {
-            -moz-appearance: textfield;
-        }
-        /* Smooth custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f8fafc;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-        /* Mobile-first refinements */
-        *, *::before, *::after { box-sizing: border-box; }
-        html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
-        body { min-width: 320px; overflow-x: hidden; }
-        img, svg, video, canvas { max-width: 100%; }
-        button, input, select, textarea { font: inherit; }
-        button, a, select { -webkit-tap-highlight-color: transparent; }
-        .overflow-x-auto { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
-        table { min-width: 620px; }
-        #mobile-menu select { min-height: 44px; }
-        #toast { max-width: calc(100vw - 2rem); }
-        #toast > div { overflow-wrap: anywhere; }
-
-        @media (max-width: 640px) {
-            html { scroll-padding-top: 4.5rem; }
-            #calculator { padding-left: 0.75rem; padding-right: 0.75rem; }
-            #calculator > div, #exam-directory > div,
-            #marking-scheme > div, #exam-comparison > div,
-            #faq > div { min-width: 0; }
-            #calculator h1 { font-size: clamp(1.55rem, 7vw, 2rem); line-height: 1.16; }
-            #calculator .inline-flex.items-center.gap-2.px-3.py-1 { max-width: 100%; white-space: normal; text-align: left; }
-            #calculator .bg-white.rounded-3xl { border-radius: 1.25rem; }
-            #calculator .grid.grid-cols-1 > div { min-width: 0; }
-            #calculator #exam-title { font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
-            #calculator #badge-max-marks,
-            #calculator #badge-pos-marks,
-            #calculator #badge-neg-marks { overflow-wrap: anywhere; }
-            #calculator .preset-pill { min-height: 42px; scroll-snap-align: start; }
-            #calculator [role="tablist"] { scroll-snap-type: x proximity; padding-bottom: 0.75rem; }
-            #calculator #results-dashboard { padding: 1rem; }
-            #calculator #result-net-score { font-size: clamp(2.25rem, 12vw, 3rem); }
-            #calculator #score-percentage-pill { white-space: nowrap; }
-            #calculator #cutoff-gauge-card > div:first-child { align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
-            #calculator #cutoff-gauge-card > div:nth-of-type(3) { flex-wrap: wrap; gap: 0.35rem 0.75rem; }
-            #calculator #fifth-option-wrapper > div:first-child { align-items: flex-start; }
-            #calculator #fifth-option-wrapper label { margin-top: 0.15rem; }
-            #calculator #validation-warning { align-items: flex-start; }
-            #calculator .flex.items-center.gap-3 > input[type="number"] { min-width: 0; }
-            #calculator button { touch-action: manipulation; }
-            #calculator button[onclick^="calculateAndHighlight"],
-            #calculator button[onclick^="resetCalculator"] { min-height: 48px; }
-            #exam-directory, #marking-scheme, #exam-comparison, #faq { padding-top: 2.75rem; padding-bottom: 2.75rem; }
-            #exam-directory h2, #marking-scheme h2,
-            #exam-comparison h2, #faq h2 { font-size: 1.55rem; line-height: 1.25; }
-            #exam-directory .grid.grid-cols-3 { gap: 0.4rem; }
-            #exam-directory .grid.grid-cols-3 > div { min-width: 0; overflow-wrap: anywhere; }
-            #marking-scheme .overflow-x-auto,
-            #exam-comparison .overflow-x-auto { border-radius: 0.75rem; }
-            #marking-scheme th, #marking-scheme td,
-            #exam-comparison th, #exam-comparison td { white-space: normal; }
-            #faq button { padding-left: 1rem; padding-right: 1rem; text-align: left; }
-            #faq .faq-answer { padding-left: 1rem; padding-right: 1rem; }
-            #toast { left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: none; }
-            #toast > div { width: 100%; }
-        }
-
-        @media (max-width: 380px) {
-            #calculator .preset-pill { padding-left: 0.75rem; padding-right: 0.75rem; font-size: 0.75rem; }
-            #calculator .grid.grid-cols-2 { gap: 0.5rem; }
-            #calculator .text-2xl { line-height: 1.25; }
-            #calculator #cutoff-gauge-card { padding: 0.75rem; }
-            #calculator #cutoff-gauge-card > div:nth-of-type(3) { font-size: 9px; }
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/calculator-d806a39f.css">
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 </head><body class="bg-slate-50 text-slate-800 font-sans"><header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
