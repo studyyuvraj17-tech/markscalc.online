@@ -45,8 +45,11 @@
     <meta name="twitter:card" content="summary">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"RAS Prelims Marks Calculator (RPSC)","url":"https://markscalc.online/ras-pre-marks-calculator.html","description":"Estimate RAS Prelims marks out of 200 with one-third negative marking, deleted questions and accuracy. Includes worked examples and exam guidance.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markscalc.online/"},{"@type":"ListItem","position":2,"name":"RAS Prelims Marks Calculator (RPSC)","item":"https://markscalc.online/ras-pre-marks-calculator.html"}]}]}</script>
     <link rel="preload" as="script" href="/assets/calculator-c7e62a8b.js">
+<link rel="stylesheet" href="/assets/interface-20261214-v1.css">
+<script src="/assets/interface-20261214-v1.js" defer></script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 mc-ui mc-has-menu">
+<a class="mc-skip" href="#mc-main">Skip to main content</a>
 <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <!-- Brand Logo -->
@@ -106,13 +109,13 @@
     </div>
 
     <!-- Main Content -->
-    <main>
+    <main id="mc-main" tabindex="-1">
         <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 text-xs text-slate-600"><a href="/" class="text-indigo-700 underline">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">RAS Prelims Marks Calculator (RPSC)</span></nav>
         <!-- Hero & Interactive Calculator Section (Immediate Utility Above the Fold) -->
         <section id="calculator" class="pt-5 pb-14 sm:pt-8 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-indigo-50/70 via-slate-50 to-slate-50">
             <div class="max-w-6xl mx-auto">
                 <!-- Compact Hero Header -->
-                <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
+                <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8 mc-hero">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-indigo-100 shadow-2xs text-xs font-semibold text-indigo-700 mb-3">
                         <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span>Official RPSC 1/3rd Negative &amp; Deleted-Question Formula</span>
@@ -126,9 +129,9 @@
                 </div>
 
                 <!-- Main Calculator Workspace Card -->
-                <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/90 overflow-hidden">
+                <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/90 overflow-hidden mc-workspace">
                     <!-- Active Exam Banner Header -->
-                    <div class="bg-slate-900 text-white px-5 py-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="bg-slate-900 text-white px-5 py-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mc-banner">
                         <div>
                             <div class="flex items-center gap-2.5">
                                 <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold uppercase tracking-wider">
@@ -352,7 +355,7 @@
                         </div>
 
                         <!-- Right Column: Live Results Dashboard (5 cols on lg) -->
-                        <div id="results-dashboard" class="lg:col-span-5 p-5 sm:p-8 bg-slate-50/70 flex flex-col justify-between transition-all">
+                        <div id="results-dashboard" tabindex="-1" aria-label="Live scorecard" class="lg:col-span-5 p-5 sm:p-8 bg-slate-50/70 flex flex-col justify-between transition-all">
                             <div>
                                 <div class="flex items-center justify-between mb-3.5">
                                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Scorecard</span>
@@ -362,7 +365,7 @@
                                 </div>
 
                                 <!-- Hero Net Score Box -->
-                                <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm text-center relative overflow-hidden">
+                                <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm text-center relative overflow-hidden mc-score-box">
                                     <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-indigo-500 via-emerald-500 to-indigo-600"></div>
                                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Final Net Score (RPSC Rounded)</span>
                                     <div class="mt-1.5 flex items-baseline justify-center gap-1.5">
@@ -751,5 +754,6 @@
         const pageConfig = { fallback: "ras_prelims", navUrl: "/ras-pre-marks-calculator.html", initialPreset: 'ras_prelims', blankDeductionText: "A 1/3-mark deduction" };
     </script>
     <script src="/assets/calculator-c7e62a8b.js" defer></script>
+<aside id="mc-livebar" class="mc-livebar" hidden aria-label="Live score shortcut"><div><small>Live score</small><strong id="mc-live-score">0.00</strong></div><a href="#results-dashboard">View results <span aria-hidden="true">↓</span></a></aside>
 </body>
 </html>
