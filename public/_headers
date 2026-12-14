@@ -21,3 +21,11 @@
 /assets/exam-score-v1.js
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/exam-score-v2.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/exam-score-v2.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
