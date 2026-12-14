@@ -13,3 +13,11 @@
 /assets/interface-20261214-v1.js
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+
+/assets/exam-score-v1.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/exam-score-v1.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
