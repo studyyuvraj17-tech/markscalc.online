@@ -3,12 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RPSC SI Marks Calculator | markscalc.online</title>
-    <meta name="description" content="Free RPSC SI Marks Calculator: estimate your score, check negative marking, accuracy, exam pattern and worked examples.">
+    <title>RPSC SI Marks Calculator – Sub Inspector | MarksCalc</title>
+    <meta name="description" content="Estimate RPSC Sub Inspector marks per paper, including one-third negative marking and deleted-question adjustments.">
     <link rel="canonical" href="https://markscalc.online/rpsc-si-marks-calculator.html">
-    <meta property="og:title" content="RPSC SI Marks Calculator">
-    <meta property="og:description" content="Estimate your RPSC Sub-Inspector score and review the exam pattern.">
-    <meta property="og:url" content="https://markscalc.online/rpsc-si-marks-calculator.html">
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,6 +123,14 @@
         }
     </style>
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+
+    <meta property="og:title" content="RPSC SI Marks Calculator – Sub Inspector | MarksCalc">
+    <meta property="og:description" content="Estimate RPSC Sub Inspector marks per paper, including one-third negative marking and deleted-question adjustments.">
+    <meta property="og:url" content="https://markscalc.online/rpsc-si-marks-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MarksCalc">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"RPSC SI Marks Calculator – Sub Inspector","url":"https://markscalc.online/rpsc-si-marks-calculator.html","description":"Estimate RPSC Sub Inspector marks per paper, including one-third negative marking and deleted-question adjustments.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://markscalc.online/"},{"@type":"ListItem","position":2,"name":"RPSC SI Marks Calculator – Sub Inspector","item":"https://markscalc.online/rpsc-si-marks-calculator.html"}]}]}</script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
 <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
@@ -188,6 +193,7 @@
 
     <!-- Main Content -->
     <main>
+        <nav aria-label="Breadcrumb" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 text-xs text-slate-600"><a href="/" class="text-indigo-700 underline">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">RPSC SI Marks Calculator – Sub Inspector</span></nav>
         <!-- Hero & Interactive Calculator Section (Immediate Utility Above the Fold) -->
         <section id="calculator" class="pt-5 pb-14 sm:pt-8 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-indigo-50/70 via-slate-50 to-slate-50">
             <div class="max-w-6xl mx-auto">
@@ -216,7 +222,7 @@
                                 </span>
                                 <span id="exam-board-tag" class="text-xs text-slate-400 font-medium">RPSC • Rajasthan</span>
                             </div>
-                            <h2 id="exam-title" class="text-lg sm:text-2xl font-bold mt-1 tracking-tight">RAS Prelims (RTS Combined Competitive Exam)</h2>
+                            <h2 id="exam-title" class="text-lg sm:text-2xl font-bold mt-1 tracking-tight">RPSC Sub-Inspector (Per Paper)</h2>
                         </div>
                         <!-- Marking Scheme Pills -->
                         <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
@@ -224,10 +230,10 @@
                                 Max: <strong id="badge-max-marks" class="text-white">200</strong>
                             </div>
                             <div class="px-3 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-800/70 text-emerald-300">
-                                Right: <strong id="badge-pos-marks">+4/3 (+1.3333)</strong>
+                                Right: <strong id="badge-pos-marks">+2.00</strong>
                             </div>
                             <div class="px-3 py-1.5 rounded-xl bg-rose-950/70 border border-rose-800/70 text-rose-300">
-                                Wrong: <strong id="badge-neg-marks">-4/9 (-0.4444)</strong>
+                                Wrong: <strong id="badge-neg-marks">-2/3 (-0.6667)</strong>
                             </div>
                         </div>
                     </div>
@@ -270,10 +276,10 @@
                                 <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
                                     <div>
                                         <label for="input-total" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Paper Questions</label>
-                                        <span id="valid-q-subtitle" class="text-xs font-semibold text-slate-700">150 Valid Qs</span>
+                                        <span id="valid-q-subtitle" class="text-xs font-semibold text-slate-700">100 Valid Qs</span>
                                     </div>
                                     <div class="flex items-center gap-1.5">
-                                        <input type="number" id="input-total" inputmode="numeric" min="1" max="500" value="150" readonly
+                                        <input type="number" id="input-total" inputmode="numeric" min="1" max="500" value="100" readonly
                                             class="w-16 text-center py-1.5 px-1.5 rounded-xl font-extrabold text-sm bg-slate-100 text-slate-700 border border-slate-200 focus:outline-none transition-colors">
                                         <button type="button" id="toggle-lock-btn" onclick="toggleTotalLock()" title="Unlock to edit base questions"
                                             class="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-indigo-600 hover:border-indigo-300 transition-colors">
@@ -304,7 +310,7 @@
                             <!-- Validation Alert Banner -->
                             <div id="validation-warning" role="alert" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium flex items-center gap-2">
                                 <svg class="w-4 h-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                                <span id="validation-text">Correct + Incorrect answers cannot exceed Valid Questions (150).</span>
+                                <span id="validation-text">Correct + Incorrect answers cannot exceed Valid Questions (100).</span>
                             </div>
 
                             <!-- Input 1: Correct Answers -->
@@ -315,7 +321,7 @@
                                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                                             Correct Answers
                                         </label>
-                                        <p class="text-xs text-slate-500 mt-0.5">Right responses (<span id="hint-pos-mark">+1.3333</span> marks each)</p>
+                                        <p class="text-xs text-slate-500 mt-0.5">Right responses (<span id="hint-pos-mark">+2</span> marks each)</p>
                                     </div>
                                     <span id="live-pos-badge" class="text-sm font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-1 rounded-lg">
                                         +0.00
@@ -326,7 +332,7 @@
                                         class="w-12 h-12 shrink-0 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 active:scale-95 text-slate-700 font-bold text-xl flex items-center justify-center shadow-2xs transition-all select-none">
                                         −
                                     </button>
-                                    <input type="number" id="input-correct" inputmode="numeric" min="0" max="150" placeholder="0"
+                                    <input type="number" id="input-correct" inputmode="numeric" min="0" max="100" placeholder="0"
                                         oninput="handleAttemptInput('correct')"
                                         class="w-full h-12 text-center text-2xl font-extrabold text-slate-900 bg-white rounded-xl border border-slate-300 focus:border-emerald-500 focus:outline-none">
                                     <button type="button" onclick="stepInput('correct', 1)" aria-label="Increase correct answers"
@@ -344,7 +350,7 @@
                                             <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                                             Incorrect Answers
                                         </label>
-                                        <p class="text-xs text-slate-500 mt-0.5">Wrong responses (<span id="hint-neg-mark">-0.4444</span> marks each)</p>
+                                        <p class="text-xs text-slate-500 mt-0.5">Wrong responses (<span id="hint-neg-mark">-0.6667</span> marks each)</p>
                                     </div>
                                     <span id="live-neg-badge" class="text-sm font-bold text-rose-700 bg-rose-100/80 px-2.5 py-1 rounded-lg">
                                         -0.00
@@ -355,7 +361,7 @@
                                         class="w-12 h-12 shrink-0 rounded-xl bg-white border border-slate-200 hover:border-rose-400 hover:bg-rose-50 active:scale-95 text-slate-700 font-bold text-xl flex items-center justify-center shadow-2xs transition-all select-none">
                                         −
                                     </button>
-                                    <input type="number" id="input-incorrect" inputmode="numeric" min="0" max="150" placeholder="0"
+                                    <input type="number" id="input-incorrect" inputmode="numeric" min="0" max="100" placeholder="0"
                                         oninput="handleAttemptInput('incorrect')"
                                         class="w-full h-12 text-center text-2xl font-extrabold text-slate-900 bg-white rounded-xl border border-slate-300 focus:border-rose-500 focus:outline-none">
                                     <button type="button" onclick="stepInput('incorrect', 1)" aria-label="Increase incorrect answers"
@@ -389,7 +395,7 @@
                                         </label>
                                         <div class="flex items-center gap-2">
                                             <button type="button" onclick="stepBlank(-1)" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-sm">−</button>
-                                            <input type="number" id="input-blank" inputmode="numeric" min="0" max="150" placeholder="0"
+                                            <input type="number" id="input-blank" inputmode="numeric" min="0" max="100" placeholder="0"
                                                 oninput="recalculate()"
                                                 class="w-16 h-8 text-center font-bold text-sm bg-white rounded-lg border border-slate-300 focus:border-indigo-500 focus:outline-none">
                                             <button type="button" onclick="stepBlank(1)" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-sm">+</button>
@@ -409,7 +415,7 @@
                                 </div>
                                 <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
                                     <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Unattempted</span>
-                                    <span id="stat-unattempted" class="text-lg font-extrabold text-slate-600 mt-0.5 block">150</span>
+                                    <span id="stat-unattempted" class="text-lg font-extrabold text-slate-600 mt-0.5 block">100</span>
                                 </div>
                                 <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
                                     <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Attempt %</span>
@@ -451,7 +457,7 @@
                                     </div>
                                     <div class="mt-2 flex items-center justify-center gap-2 text-xs">
                                         <span id="result-four-decimal" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono font-semibold">Exact: 0.0000</span>
-                                        <span id="result-exact-fraction" class="text-slate-500 font-medium">0/9 marks</span>
+                                        <span id="result-exact-fraction" class="text-slate-500 font-medium">100 valid Qs</span>
                                     </div>
                                 </div>
 
@@ -463,7 +469,7 @@
                                             <span>Positive Marks</span>
                                         </div>
                                         <div id="result-positive" class="text-xl font-extrabold text-emerald-600 mt-1">+0.00</div>
-                                        <div id="result-pos-formula" class="text-[11px] text-slate-400 mt-0.5">0 × 1.3333</div>
+                                        <div id="result-pos-formula" class="text-[11px] text-slate-400 mt-0.5">0 × 2</div>
                                     </div>
 
                                     <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80">
@@ -472,7 +478,7 @@
                                             <span>Negative Deducted</span>
                                         </div>
                                         <div id="result-negative" class="text-xl font-extrabold text-rose-600 mt-1">-0.00</div>
-                                        <div id="result-neg-formula" class="text-[11px] text-slate-400 mt-0.5">0 × 0.4444</div>
+                                        <div id="result-neg-formula" class="text-[11px] text-slate-400 mt-0.5">0 × 0.6667</div>
                                     </div>
                                 </div>
 
@@ -490,7 +496,7 @@
                                     <div class="flex items-center justify-between text-[11px] text-slate-500 mt-2">
                                         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Right (<span id="legend-right">0</span>)</span>
                                         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Wrong (<span id="legend-wrong">0</span>)</span>
-                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-300"></span> Left (<span id="legend-left">150</span>)</span>
+                                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-300"></span> Left (<span id="legend-left">100</span>)</span>
                                     </div>
                                 </div>
 
@@ -670,14 +676,14 @@
 
         // Current active state
         let state = {
-            presetKey: 'ras_prelims',
-            baseQuestions: 150,
+            presetKey: 'rpsc_si',
+            baseQuestions: 100,
             deletedQuestions: 0,
-            validQuestions: 150,
+            validQuestions: 100,
             maxMarks: 200,
-            posMark: 200 / 150,
-            negMark: (200 / 150) * (1 / 3),
-            negRatio: 1 / 3,
+            posMark: 2,
+            negMark: 2 * EXAM_PRESETS.rpsc_si.negRatio,
+            negRatio: EXAM_PRESETS.rpsc_si.negRatio,
             proportionalMaxMarks: true,
             isTotalLocked: true,
             correct: 0,
