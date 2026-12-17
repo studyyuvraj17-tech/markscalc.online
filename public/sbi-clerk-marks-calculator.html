@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI Clerk Marks Calculator – Prelims &amp; Mains | MarksCalc</title>
+    <meta name="description" content="Calculate SBI Clerk Prelims marks out of 100 or Mains marks out of 200. Check section scores, negative marking, accuracy and the gap to your target.">
+    <link rel="canonical" href="https://markscalc.online/sbi-clerk-marks-calculator">
+    <meta property="og:title" content="SBI Clerk Marks Calculator – Prelims &amp; Mains | MarksCalc">
+    <meta property="og:description" content="Calculate SBI Clerk Prelims marks out of 100 or Mains marks out of 200. Check section scores, negative marking, accuracy and the gap to your target.">
+    <meta property="og:url" content="https://markscalc.online/sbi-clerk-marks-calculator"><meta property="og:type" content="website"><meta property="og:site_name" content="MarksCalc"><meta name="twitter:card" content="summary">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Remove default number input spin buttons for cleaner custom stepper UX */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Mobile-first refinements */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+        body { min-width: 320px; overflow-x: hidden; }
+        img, svg, video, canvas { max-width: 100%; }
+        button, input, select, textarea { font: inherit; }
+        button, a, select { -webkit-tap-highlight-color: transparent; }
+        .overflow-x-auto { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+        table { min-width: 0; }
+        #mobile-menu select { min-height: 44px; }
+        #toast { max-width: calc(100vw - 2rem); }
+        #toast > div { overflow-wrap: anywhere; }
+
+        @media (max-width: 640px) {
+            html { scroll-padding-top: 4.5rem; }
+            #calculator { padding-left: 0.75rem; padding-right: 0.75rem; }
+            #calculator > div, #exam-directory > div,
+            #marking-scheme > div, #exam-comparison > div,
+            #faq > div { min-width: 0; }
+            #calculator h1 { font-size: clamp(1.55rem, 7vw, 2rem); line-height: 1.16; }
+            #calculator .inline-flex.items-center.gap-2.px-3.py-1 { max-width: 100%; white-space: normal; text-align: left; }
+            #calculator .bg-white.rounded-3xl { border-radius: 1.25rem; }
+            #calculator .grid.grid-cols-1 > div { min-width: 0; }
+            #calculator #exam-title { font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
+            #calculator #badge-max-marks,
+            #calculator #badge-pos-marks,
+            #calculator #badge-neg-marks { overflow-wrap: anywhere; }
+            #calculator .preset-pill { min-height: 42px; scroll-snap-align: start; }
+            #calculator [role="tablist"] { scroll-snap-type: x proximity; padding-bottom: 0.75rem; }
+            #calculator #results-dashboard { padding: 1rem; }
+            #calculator #result-net-score { font-size: clamp(2.25rem, 12vw, 3rem); }
+            #calculator #score-percentage-pill { white-space: nowrap; }
+            #calculator #cutoff-gauge-card > div:first-child { align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
+            #calculator #cutoff-gauge-card > div:nth-of-type(3) { flex-wrap: wrap; gap: 0.35rem 0.75rem; }
+            #calculator #fifth-option-wrapper > div:first-child { align-items: flex-start; }
+            #calculator #fifth-option-wrapper label { margin-top: 0.15rem; }
+            #calculator #validation-warning { align-items: flex-start; }
+            #calculator .flex.items-center.gap-3 > input[type="number"] { min-width: 0; }
+            #calculator button { touch-action: manipulation; }
+            #calculator button[onclick^="calculateAndHighlight"],
+            #calculator button[onclick^="resetCalculator"] { min-height: 48px; }
+            #exam-directory, #marking-scheme, #exam-comparison, #faq { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+            #exam-directory h2, #marking-scheme h2,
+            #exam-comparison h2, #faq h2 { font-size: 1.55rem; line-height: 1.25; }
+            #exam-directory .grid.grid-cols-3 { gap: 0.4rem; }
+            #exam-directory .grid.grid-cols-3 > div { min-width: 0; overflow-wrap: anywhere; }
+            #marking-scheme .overflow-x-auto,
+            #exam-comparison .overflow-x-auto { border-radius: 0.75rem; }
+            #marking-scheme th, #marking-scheme td,
+            #exam-comparison th, #exam-comparison td { white-space: normal; }
+            #faq button { padding-left: 1rem; padding-right: 1rem; text-align: left; }
+            #faq .faq-answer { padding-left: 1rem; padding-right: 1rem; }
+            #toast { left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: none; }
+            #toast > div { width: 100%; }
+        }
+
+        @media (max-width: 380px) {
+            #calculator .preset-pill { padding-left: 0.75rem; padding-right: 0.75rem; font-size: 0.75rem; }
+            #calculator .grid.grid-cols-2 { gap: 0.5rem; }
+            #calculator .text-2xl { line-height: 1.25; }
+            #calculator #cutoff-gauge-card { padding: 0.75rem; }
+            #calculator #cutoff-gauge-card > div:nth-of-type(3) { font-size: 9px; }
+        }
+    @media(max-width:640px){#calculator fieldset{min-width:0;padding:12px}#calculator fieldset input[type=number]{font-size:16px;min-height:44px}#calculator select{font-size:16px;min-height:44px;max-width:100%}#calculator button{min-height:48px}#results-dashboard>div{min-width:0}#results-dashboard #score{font-size:clamp(2rem,10vw,3rem)}#faq table{min-width:0;font-size:0.8rem}#faq th,#faq td{padding:8px 4px;overflow-wrap:anywhere}#faq article{padding:16px;overflow-wrap:anywhere}#calculator .lg\:col-span-7,#calculator .lg\:col-span-5{min-width:0}#mobile-menu{max-height:calc(100dvh - 4rem);overflow-y:auto}footer a{display:inline-block;padding-block:6px}}</style>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/interface-20261214-v1.css">
+<script src="/assets/interface-20261214-v1.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SBI Clerk Marks Calculator", "url": "https://markscalc.online/sbi-clerk-marks-calculator", "description": "Calculate SBI Clerk Prelims marks out of 100 or Mains marks out of 200. Check section scores, negative marking, accuracy and the gap to your target.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script></head><body class="bg-slate-50 text-slate-800 font-sans mc-ui mc-has-menu">
+<a class="mc-skip" href="#mc-main">Skip to main content</a><header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="/" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center text-white shadow-sm group-hover:shadow transition-all">
+                    <!-- Calculator + Academic Cap Badge Icon -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+                        marks<span class="text-indigo-600">calc</span><span class="text-slate-400 font-semibold">.online</span>
+                    </span>
+                    <span class="text-[10px] font-medium text-slate-500 tracking-wide uppercase mt-0.5">Exam Score Engine</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#calculator" class="hover:text-indigo-600 transition-colors">Calculator</a>
+                <div class="relative group">
+                    <a href="/#exam-directory" class="inline-flex items-center gap-1 hover:text-indigo-600 transition-colors py-2">
+                        <span>Exam Calculators</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    <!-- Quick Dropdown -->
+                    <div class="absolute left-0 mt-0 w-60 rounded-2xl bg-white shadow-xl border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150"><a href="/ras-pre-marks-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">RAS Prelims</a><a href="/rpsc-si-marks-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">RPSC SI</a><a href="/rajasthan-cet-graduation-marks-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">CET Graduation</a><a href="/rajasthan-cet-12th-level-marks-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">CET 12th Level</a><a href="/upsc-prelims-marks-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">UPSC Prelims</a><a href="/ssc-cgl-marks-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">SSC CGL</a><a href="/reet-marks-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">REET</a><a href="/mht-cet-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">MHT CET</a><a href="/jee-mains-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">JEE Mains</a><a href="/jee-advanced-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">JEE Advanced</a><a href="/cuet-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">CUET UG</a><a href="/sbi-clerk-marks-calculator" aria-current="page" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-indigo-700 font-semibold">SBI Clerk</a><a href="/?exam=custom#calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50 text-slate-600">Custom calculator</a></div>
+                </div>
+                <a href="#exam-guide" class="hover:text-indigo-600 transition-colors">Marking scheme</a>
+                <a href="#examples" class="hover:text-indigo-600 transition-colors">Examples</a>
+                <a href="#faq" class="hover:text-indigo-600 transition-colors">FAQ</a>
+                <a href="/ras-pre-marks-calculator" class="hover:text-indigo-600 transition-colors">RAS Pre Calculator</a>
+            </nav>
+
+            <!-- Quick Exam Jump & Mobile Menu Toggle -->
+            <div class="flex items-center gap-2">
+
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-1" style="max-height:calc(100dvh - 4rem);overflow-y:auto"><label for="mobile-exam-select" class="block text-xs font-bold uppercase text-slate-500">Exam Calculators</label><select id="mobile-exam-select" aria-label="Switch exam calculator" onchange="if(this.value) location.href=this.value" class="w-full p-3 rounded-xl border bg-slate-50 text-base"><option value="" disabled>Choose an exam calculator</option><option value="/ras-pre-marks-calculator">RAS Prelims</option><option value="/rpsc-si-marks-calculator">RPSC SI</option><option value="/rajasthan-cet-graduation-marks-calculator">CET Graduation</option><option value="/rajasthan-cet-12th-level-marks-calculator">CET 12th Level</option><option value="/upsc-prelims-marks-calculator">UPSC Prelims</option><option value="/ssc-cgl-marks-calculator">SSC CGL</option><option value="/reet-marks-calculator">REET</option><option value="/mht-cet-score-calculator">MHT CET</option><option value="/jee-mains-score-calculator">JEE Mains</option><option value="/jee-advanced-score-calculator">JEE Advanced</option><option value="/cuet-score-calculator">CUET UG</option><option value="/sbi-clerk-marks-calculator" selected>SBI Clerk</option><option value="/?exam=custom#calculator">Custom calculator</option></select><a href="#calculator" onclick="document.getElementById('mobile-menu').classList.add('hidden');document.getElementById('mobile-menu-btn').setAttribute('aria-expanded','false')" class="block px-3 py-3 rounded-xl text-sm font-medium text-slate-700">Score Calculator</a><a href="/#exam-directory" onclick="document.getElementById('mobile-menu').classList.add('hidden');document.getElementById('mobile-menu-btn').setAttribute('aria-expanded','false')" class="block px-3 py-3 rounded-xl text-sm font-medium text-slate-700">All Exam Calculators</a><a href="#faq" onclick="document.getElementById('mobile-menu').classList.add('hidden');document.getElementById('mobile-menu-btn').setAttribute('aria-expanded','false')" class="block px-3 py-3 rounded-xl text-sm font-medium text-slate-700">FAQ</a></div></header>
+<main id="mc-main" tabindex="-1"><section id="calculator" class="pt-8 pb-14 px-4 bg-gradient-to-b from-indigo-50 to-slate-50"><div class="max-w-6xl mx-auto"><nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-4"><a href="/" class="text-indigo-700 underline">Home</a> / SBI Clerk Marks Calculator</nav><div class="text-center max-w-3xl mx-auto mb-8 mc-hero"><span class="text-xs font-semibold text-indigo-700">State Bank of India · Junior Associates</span><h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold mt-3">SBI Clerk Marks Calculator</h1><p class="mt-3 text-slate-600">Choose Prelims or Mains and enter your correct and wrong answers. See how much negative marking cost you in each section and how close you are to your target.</p>
+<p class="text-sm text-slate-500 mt-2">2026 exam pattern · <a class="underline text-indigo-700" href="https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Backlog_Detailed_Advt_ENG.pdf#page=5">SBI recruitment notice, page 5</a></p></div><div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden mc-workspace"><div class="bg-slate-900 text-white p-5 sm:p-8 flex flex-wrap justify-between gap-3 mc-banner"><div><span class="text-xs text-emerald-300">SBI Clerk</span><h2 class="text-2xl font-bold" id="phase">Prelims</h2></div>
+<div class="flex flex-wrap gap-2 text-sm items-center"><span id="total" class="bg-slate-800 p-2 rounded-xl">100 questions</span><span class="bg-rose-950 p-2 rounded-xl">Wrong −¼ of question marks</span><span class="bg-slate-800 p-2 rounded-xl">Blank 0</span></div></div>
+<div class="grid lg:grid-cols-12"><div class="lg:col-span-7 p-5 sm:p-8 space-y-4">
+<label class="block font-bold">Exam stage<select id="stage" class="w-full border rounded-xl p-3 mt-2 bg-white"><option>Prelims</option><option>Mains</option></select></label>
+<p class="text-sm text-slate-600">Use counts from your mock test or answer review. Leave unused fields empty for zero.</p>
+<div id="fields" class="space-y-4"></div>
+<div id="weights" hidden class="bg-indigo-50 rounded-xl p-3 text-sm text-indigo-900">
+<p>Reasoning has 60 marks across 50 questions. The estimate uses 1.20 per correct answer and deducts 0.30 per error.</p>
+<label class="block mt-2 font-semibold"><input id="exact" type="checkbox"> Use my paper’s actual Reasoning marks</label>
+<div id="points" hidden><p class="my-2">Add the face values of the questions in each group before any deduction. For two wrong 2-mark questions, enter 4.</p>
+<label>Marks for correct questions<input id="earned" type="number" min="0" max="60" step="any" inputmode="decimal" class="w-full border rounded-xl p-3 mb-2"></label>
+<label>Marks at stake on wrong questions<input id="risk" type="number" min="0" max="60" step="any" inputmode="decimal" class="w-full border rounded-xl p-3"></label></div></div>
+<p id="error" role="alert" class="text-rose-700 text-sm font-semibold"></p><div class="flex flex-wrap gap-2"><button id="calculate" type="button" class="flex-1 min-w-[140px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold p-3">Calculate score</button><button id="example" type="button" class="rounded-xl border p-3 font-semibold text-indigo-700">Try example</button><button id="reset" type="button" class="rounded-xl border p-3 font-semibold">Reset</button></div><noscript><p>JavaScript is required for the interactive calculator. Use the formula in the guide below to calculate manually.</p></noscript></div><div id="results-dashboard" class="lg:col-span-5 bg-slate-50 p-5 sm:p-8 space-y-4"><div aria-live="polite" class="bg-white border rounded-2xl p-6 text-center"><span class="text-xs font-bold uppercase text-slate-500">Estimated raw score</span><div class="text-5xl font-extrabold mt-2"><span id="score">—</span><span class="text-xl text-slate-400"> / <span id="maximum">100</span></span></div><p id="percentage" class="text-sm text-indigo-700 mt-2">—</p></div><div class="grid grid-cols-2 gap-3"><div class="p-4 rounded-2xl border bg-emerald-50"><span class="text-xs font-semibold">Correct-answer marks</span><strong id="positive" class="block text-xl">—</strong></div><div class="p-4 rounded-2xl border bg-rose-50"><span class="text-xs font-semibold">Wrong-answer deduction</span><strong id="negative" class="block text-xl">—</strong></div><div class="p-4 rounded-2xl border bg-emerald-50"><span class="text-xs font-semibold">Correct answers</span><strong id="correct" class="block text-xl">—</strong></div><div class="p-4 rounded-2xl border bg-slate-50"><span class="text-xs font-semibold">Unanswered</span><strong id="blank" class="block text-xl">—</strong></div><div class="p-4 rounded-2xl border bg-slate-50"><span class="text-xs font-semibold">Attempted</span><strong id="attempts" class="block text-xl">—</strong></div><div class="p-4 rounded-2xl border bg-indigo-50"><span class="text-xs font-semibold">Accuracy</span><strong id="accuracy" class="block text-xl">—</strong></div></div><p id="note" class="text-sm text-slate-600"></p><div class="bg-white rounded-2xl border p-4"><label for="target" class="font-bold">Target score (optional)</label><input id="target" type="number" min="0" max="100" step="any" inputmode="decimal" class="w-full border rounded-xl p-3 mt-2"><p id="gap" class="text-sm mt-2 font-semibold">—</p><p id="strategy" class="text-sm text-slate-600 mt-2">—</p></div><button id="copy" type="button" class="w-full rounded-xl border bg-white p-3 text-indigo-700 font-semibold disabled:opacity-50">Copy score summary</button><p id="copy-status" role="status" class="text-sm"></p></div></div></div></div></section>
+<section id="exam-guide" class="max-w-6xl mx-auto px-4 pb-16 space-y-6">
+<article id="pattern" class="bg-white border rounded-3xl p-6 sm:p-8 space-y-4"><h2 class="text-2xl font-bold">SBI Clerk marking scheme for Prelims and Mains</h2>
+<p class="bg-indigo-50 p-4 rounded-xl font-bold">Raw marks = marks earned on correct answers − ¼ × total marks assigned to wrong answers</p>
+<p>In Prelims, every correct answer earns one mark. Four errors cancel one correct answer. Skipped questions earn zero and carry no penalty. Each section has its own time limit.</p><div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-slate-50"><tr><th class="p-3">Prelims</th><th>Questions</th><th>Marks</th><th>Minutes</th></tr></thead><tbody><tr class="border-t"><td class="p-3">English Language</td><td class="p-3">30</td><td class="p-3">30</td><td class="p-3">20</td></tr><tr class="border-t"><td class="p-3">Numerical Ability</td><td class="p-3">35</td><td class="p-3">35</td><td class="p-3">20</td></tr><tr class="border-t"><td class="p-3">Reasoning Ability</td><td class="p-3">35</td><td class="p-3">35</td><td class="p-3">20</td></tr><tr class="border-t"><td class="p-3">Total</td><td class="p-3">100</td><td class="p-3">100</td><td class="p-3">60</td></tr></tbody></table></div><div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-slate-50"><tr><th class="p-3">Mains</th><th>Questions</th><th>Marks</th><th>Minutes</th></tr></thead><tbody><tr class="border-t"><td class="p-3">General / Financial Awareness</td><td class="p-3">50</td><td class="p-3">50</td><td class="p-3">35</td></tr><tr class="border-t"><td class="p-3">General English</td><td class="p-3">40</td><td class="p-3">40</td><td class="p-3">35</td></tr><tr class="border-t"><td class="p-3">Quantitative Aptitude</td><td class="p-3">50</td><td class="p-3">50</td><td class="p-3">45</td></tr><tr class="border-t"><td class="p-3">Reasoning Ability & Computer Aptitude</td><td class="p-3">50</td><td class="p-3">60</td><td class="p-3">45</td></tr><tr class="border-t"><td class="p-3">Total</td><td class="p-3">190</td><td class="p-3">200</td><td class="p-3">160</td></tr></tbody></table></div><p>In Mains, check the value of each Reasoning question. SBI lists the section total without specifying a uniform value for every question. If your mock assigns different weights, use the actual marks option above.</p></article>
+<article id="examples" class="bg-white border rounded-3xl p-6 sm:p-8 space-y-4"><h2 class="text-2xl font-bold">How to calculate your SBI Clerk score</h2>
+<h3 class="font-bold">Prelims example</h3><p>You attempted 27 English, 28 Numerical Ability and 30 Reasoning questions. With 3, 4 and 2 errors respectively, your section scores are 23.25, 23 and 27.50. That gives you <strong>73.75 out of 100</strong> from 76 correct, 9 wrong and 15 blank answers.</p>
+<p>Your accuracy is 76 ÷ 85 × 100 = 89.41%. Your score percentage is 73.75%. Accuracy uses only attempted questions, while score percentage uses the maximum marks.</p>
+<h3 class="font-bold">Mains example</h3><p>Suppose you earn 32.50 in Awareness, 29 in English and 33.75 in Quantitative Aptitude. With 35 correct and 5 wrong in Reasoning, equal weighting gives 42 − 1.50 = 40.50. Your estimated total is <strong>135.75 out of 200</strong>.</p>
+<p>If those same correct Reasoning questions were worth 43 marks and the wrong ones were worth 6, enter 43 and 6 in the actual marks fields. The deduction stays at 1.50, but your total rises to 136.75.</p></article>
+<article id="faq" class="bg-white border rounded-3xl p-6 sm:p-8 space-y-4"><h2 class="text-2xl font-bold">Frequently asked questions</h2>
+<details class="border rounded-xl p-4"><summary class="font-semibold cursor-pointer">How do I calculate marks from attempts and mistakes?</summary><p class="mt-3 text-slate-600">Subtract mistakes from attempts to get correct answers. With 80 attempts and 8 mistakes in Prelims, enter 72 correct and 8 wrong across the sections. Your score is 72 − 2 = 70.</p></details>
+<details class="border rounded-xl p-4"><summary class="font-semibold cursor-pointer">Does every wrong answer cost 0.25 marks?</summary><p class="mt-3 text-slate-600">Only a one-mark question costs 0.25. A wrong two-mark answer costs 0.50. A blank answer costs zero in either case.</p></details>
+<details class="border rounded-xl p-4"><summary class="font-semibold cursor-pointer">Do Prelims marks count towards final selection?</summary><p class="mt-3 text-slate-600">Prelims determines shortlisting for Mains. SBI uses the Mains aggregate for the merit list. Applicable local language and eligibility requirements still apply.</p></details>
+<details class="border rounded-xl p-4"><summary class="font-semibold cursor-pointer">Is there a sectional cutoff?</summary><p class="mt-3 text-slate-600">The linked SBI notice sets no separate qualifying mark for individual sections. SBI decides the minimum aggregate for Mains. Use the target field for your own practice goal.</p></details>
+<details class="border rounded-xl p-4"><summary class="font-semibold cursor-pointer">Can I calculate my normalized score here?</summary><p class="mt-3 text-slate-600">Answer counts alone cannot reproduce any adjustment across exam sessions. The estimate excludes apprentice bonus marks and other official adjustments. Check your SBI scorecard for the final figure.</p></details></article>
+<article id="sources" class="bg-white border rounded-3xl p-6 sm:p-8 space-y-4"><h2 class="text-2xl font-bold">Sources and related tools</h2>
+<p>See the <a class="underline text-indigo-700" href="https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Backlog_Detailed_Advt_ENG.pdf#page=5">2026 SBI Junior Associates advertisement</a> for the exam pattern, penalties and selection rules. Check <a class="underline text-indigo-700" href="https://sbi.bank.in/web/careers/current-Openings">SBI Careers</a> for updates to your recruitment cycle.</p>
+<p><a class="underline text-indigo-700" href="/negative-marking-guide">Negative marking guide</a> · <a class="underline text-indigo-700" href="/mock-test-tracker">Mock test tracker</a> · <a class="underline text-indigo-700" href="/target-score-planner">Target score planner</a></p></article>
+</section></main><footer class="bg-slate-900 text-slate-300 py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800" aria-label="Site footer"><div class="max-w-6xl mx-auto"><a href="/" class="flex items-center gap-2.5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 flex items-center justify-center text-white shadow-sm group-hover:shadow transition-all">
+                    <!-- Calculator + Academic Cap Badge Icon -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold tracking-tight text-white leading-none">
+                        marks<span class="text-indigo-600">calc</span><span class="text-slate-400 font-semibold">.online</span>
+                    </span>
+                    <span class="text-[10px] font-medium text-slate-400 tracking-wide uppercase mt-0.5">Exam Score Engine</span>
+                </div>
+            </a><p class="text-sm text-slate-400 mt-3 max-w-xl leading-relaxed">Free exam score calculators, grade predictors and study planning tools for students worldwide.</p><nav aria-label="Footer navigation" class="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-8 mt-8"><section><h2 class="text-sm font-bold text-white mb-3">Indian exams</h2><ul class="space-y-2 text-sm"><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/upsc-prelims-marks-calculator">UPSC Prelims</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/ras-pre-marks-calculator">RAS Prelims</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/ssc-cgl-marks-calculator">SSC CGL</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/jee-mains-score-calculator">JEE Mains</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/cuet-score-calculator">CUET UG</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/#exam-directory">All exam calculators</a></li></ul></section><section><h2 class="text-sm font-bold text-white mb-3">International exams & tools</h2><ul class="space-y-2 text-sm"><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/apush-grade-calculator">APUSH Grade Calculator</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/target-score-planner">Target Score Planner</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/mock-test-tracker">Mock Test Tracker</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/attempt-strategy-simulator">Attempt Strategy Simulator</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/historical-exam-cutoffs">Historical Cutoffs</a></li></ul></section><section><h2 class="text-sm font-bold text-white mb-3">Resources</h2><ul class="space-y-2 text-sm"><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/exam-guides">Exam Guides</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/negative-marking-guide">Negative Marking Guide</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/answer-key-score-guide">Answer Key Score Guide</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/#faq">FAQs</a></li></ul></section><section><h2 class="text-sm font-bold text-white mb-3">About & policies</h2><ul class="space-y-2 text-sm"><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/about">About Us</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/contact">Contact Us</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/editorial-policy">Editorial Policy</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/privacy-policy">Privacy Policy</a></li><li><a class="inline-block py-1 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-400" href="/terms">Terms of Use</a></li></ul></section></nav><p class="mt-8 pt-6 border-t border-slate-700 text-xs text-slate-400 leading-relaxed">MarksCalc is an independent educational website. Estimated scores and cutoffs are for self-assessment only and are not official examination results.</p><p class="mt-5 text-xs text-slate-400">&copy; 2026 MarksCalc.online. All rights reserved.</p></div></footer><script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const exams = [[["English Language", 30, 30, 20], ["Numerical Ability", 35, 35, 20], ["Reasoning Ability", 35, 35, 20]], [["General / Financial Awareness", 50, 50, 35], ["General English", 40, 40, 35], ["Quantitative Aptitude", 50, 50, 45], ["Reasoning Ability & Computer Aptitude", 50, 60, 45]]];
+const field = ([label,n,max],i) => `<fieldset class="border border-slate-200 rounded-2xl p-4"><legend class="font-bold px-2">${label} <span class="text-xs text-slate-500">${n} questions</span></legend><div class="grid grid-cols-2 gap-2"><label class="min-w-0 rounded-xl p-2 bg-emerald-50 text-xs font-semibold">Correct<input id="c${i}" type="number" min="0" max="${n}" step="1" placeholder="0" inputmode="numeric" class="mt-2 w-full min-w-0 p-2 rounded-lg border bg-white text-lg"></label><label class="min-w-0 rounded-xl p-2 bg-rose-50 text-xs font-semibold">Wrong<input id="w${i}" type="number" min="0" max="${n}" step="1" placeholder="0" inputmode="numeric" class="mt-2 w-full min-w-0 p-2 rounded-lg border bg-white text-lg"></label></div><p class="text-sm mt-2">Score <strong id="s${i}">—</strong> / ${max} · Blank: <span id="b${i}">—</span></p></fieldset>`;
+const fmt = n => String(+n.toFixed(2));
+const read = id => $(id).validity.valid ? Number($(id).value) : NaN;
+const ids = ["score","percentage","positive","negative","correct","blank","attempts","accuracy","gap","strategy","note"];
+let stage = 0, summary = "";
+const saved = [{},{}];
+function render(){
+  const rows = exams[stage], max = stage ? 200 : 100;
+  const weighted = stage && $("exact").checked;
+  $("points").hidden = !weighted;
+  $("error").textContent = $("copy-status").textContent = "";
+  $("copy").disabled = true;
+  ids.forEach(id => $(id).textContent = "");
+  let correct=0, wrong=0, earned=0, penalty=0, blanks=0;
+  rows.forEach(([label,n,m],i)=>{
+    const c=read("c"+i), w=read("w"+i), left=n-c-w;
+    let gain=c*m/n, risk=w*m/n, error="";
+    if(!Number.isInteger(c)||!Number.isInteger(w)||left<0){
+      error=label+" allows up to "+n+" answers. Enter whole numbers from zero.";
+    } else if(weighted && i===3){
+      gain=read("earned");
+      risk=read("risk");
+      const remaining=m-gain-risk;
+      if(!Number.isFinite(remaining)||(c ? gain<=0 : gain!==0)||(w ? risk<=0 : risk!==0)||
+          (left ? remaining<=0 : Math.abs(remaining)>1e-8)){
+        error="Check the Reasoning marks. Each answered group needs its marks. The total must equal 60 if all questions were attempted and be below 60 otherwise.";
+      }
+    }
+    $("s"+i).textContent=error?"—":fmt(gain-risk/4);
+    $("b"+i).textContent=error?"—":left;
+    if(error && !$("error").textContent) $("error").textContent=error;
+    correct+=c; wrong+=w; earned+=gain; penalty+=risk/4; blanks+=left;
+  });
+  if($("error").textContent){$("score").textContent="—";return;}
+  const attempts=correct+wrong, score=earned-penalty;
+  const values={score:fmt(score),percentage:fmt(score/max*100)+"% of maximum",positive:fmt(earned),
+    negative:fmt(penalty),correct,blank:blanks,attempts,accuracy:attempts?fmt(correct/attempts*100)+"%":"—",
+    note:stage&&!weighted?"Reasoning uses an average of 1.20 marks per question.":"Raw score before official adjustments."};
+  for(const [key,value] of Object.entries(values)) $(key).textContent=value;
+  const target=read("target");
+  if(!Number.isFinite(target)) $("gap").textContent="Enter a target from 0 to "+max+".";
+  else if($("target").value){
+    const gap=+(target-score).toFixed(8);
+    $("gap").textContent=gap>0?fmt(gap)+" marks below target":gap<0?fmt(-gap)+" marks above target":"Target reached";
+    if(!stage && gap>0){
+      const fixes=Math.ceil(gap/1.25);
+      $("strategy").textContent=fixes<=wrong?"Correcting "+fixes+" of your errors would reach this target. Each correction recovers 1.25 marks.":"Correcting all errors would still require "+Math.ceil(target-attempts)+" more correct answers from skipped questions.";
+    }
+  }
+  summary="SBI Clerk "+$("stage").value+" · "+values.score+"/"+max+" raw marks · "+correct+" correct, "+wrong+" wrong, "+blanks+" blank · Accuracy "+values.accuracy+" · "+values.note;
+  $("copy").disabled=false;
+}
+function draw(){
+  const rows=exams[stage], max=stage?200:100;
+  $("phase").textContent=$("stage").value;
+  $("total").textContent=(stage?190:100)+" questions · "+max+" marks";
+  $("maximum").textContent=$("target").max=max;
+  $("fields").innerHTML=rows.map(field).join("\n");
+  $("weights").hidden=!stage;
+  document.querySelectorAll("#calculator input").forEach(el=>{
+    if(el.type==="checkbox") el.checked=!!saved[stage][el.id];
+    else el.value=saved[stage][el.id]??"";
+  });
+  render();
+}
+$("stage").onchange=()=>{
+  document.querySelectorAll("#calculator input").forEach(el=>saved[stage][el.id]=el.type==="checkbox"?el.checked:el.value);
+  stage=$("stage").selectedIndex;
+  draw();
+};
+$("calculator").oninput=e=>{if(e.target.tagName==="INPUT")render();};
+$("reset").onclick=()=>{saved[stage]={};draw();};
+$("example").onclick=()=>{
+  saved[stage]=stage?{c0:35,w0:10,c1:30,w1:4,c2:35,w2:5,c3:35,w3:5,target:140}:{c0:24,w0:3,c1:24,w1:4,c2:28,w2:2,target:75};
+  draw();
+};
+$("calculate").onclick=()=>{
+  render();
+  $($("error").textContent?"error":"results-dashboard").scrollIntoView({block:"center"});
+};
+$("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(summary);$("copy-status").textContent="Copied.";}
+  catch{$("copy-status").textContent=summary;}
+};
+$("mobile-menu-btn").onclick=()=>{
+  const hidden=$("mobile-menu").classList.toggle("hidden");
+  $("mobile-menu-btn").setAttribute("aria-expanded",String(!hidden));
+};
+$("stage").selectedIndex=0;
+draw();
+})();
+</script></body></html>
