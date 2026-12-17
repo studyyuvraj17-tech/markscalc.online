@@ -6,34 +6,10 @@
     <title>Exam Marks Calculator with Negative Marking | MarksCalc</title>
     <link rel="canonical" href="https://markscalc.online/">
     <meta name="description" content="Calculate exam marks from correct and wrong answers. Choose RAS, UPSC, SSC CGL, REET, CET or a custom marking scheme and check your accuracy.">
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#312e81',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <link rel="stylesheet" href="/assets/calculator-d806a39f.css">
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 
@@ -47,7 +23,7 @@
     <link rel="preload" as="script" href="/assets/calculator-c7e62a8b.js">
 <link rel="stylesheet" href="/assets/interface-20261214-v1.css">
 <script src="/assets/interface-20261214-v1.js" defer></script>
-</head>
+<link rel="stylesheet" href="/assets/utilities-inter.css"></head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 mc-ui mc-has-menu">
 <a class="mc-skip" href="#mc-main">Skip to main content</a>
 
@@ -115,7 +91,7 @@
                             <span>REET (Eligibility)</span>
                             
                         </a>
-                        <a href="/mht-cet-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">MHT CET (PCM / PCB)</a><a href="/jee-mains-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">JEE Mains</a><a href="/jee-advanced-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">JEE Advanced</a><a href="/cuet-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">CUET UG</a><a href="/apush-grade-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">APUSH Grade Calculator (US)</a><a href="/grade-calculator-with-weights" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">Weighted Grade Calculator</a><a href="/ielts-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">IELTS Score Calculator</a><a href="/toeic-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">TOEIC Score Calculator</a><a href="/mdcat-marks-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">MDCAT (Pakistan)</a><a href="/xat-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">XAT Score Calculator 2027</a><a href="/btec-grade-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">BTEC Grade Calculator (UK)</a><a href="/ucas-grade-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">UCAS Grade Calculator (UK)</a><div class="border-t border-slate-100 my-1"></div>
+                        <a href="/mht-cet-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">MHT CET (PCM / PCB)</a><a href="/jee-mains-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">JEE Mains</a><a href="/jee-advanced-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">JEE Advanced</a><a href="/cuet-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">CUET UG</a><a href="/apush-grade-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">APUSH Grade Calculator (US)</a><a href="/grade-calculator-with-weights" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">Weighted Grade Calculator</a><a href="/ielts-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">IELTS Score Calculator</a><a href="/toeic-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">TOEIC Score Calculator</a><a href="/mdcat-marks-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">MDCAT (Pakistan)</a><a href="/xat-score-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">XAT Score Calculator 2027</a><a href="/btec-grade-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">BTEC Grade Calculator (UK)</a><a href="/sbi-clerk-marks-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">SBI Clerk Marks Calculator</a><a href="/ucas-grade-calculator" class="block px-4 py-2.5 text-sm hover:bg-indigo-50">UCAS Grade Calculator (UK)</a><div class="border-t border-slate-100 my-1"></div>
                         <button type="button" onclick="selectPreset('custom')" class="w-full text-left px-4 py-2 text-xs font-semibold text-indigo-600 hover:bg-indigo-50">
                             + Custom Marking Scheme
                         </button>
