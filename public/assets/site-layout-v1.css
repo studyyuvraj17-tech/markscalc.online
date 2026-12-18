@@ -7,7 +7,7 @@ body.mc-layout :is(input,button,textarea,select){font-family:inherit}
 .mc-layout :is(header.sticky,footer[aria-label="Site footer"]) :is(a,button,summary):focus-visible,.mc-next a:focus-visible,.mc-path a:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
 .mc-layout header.sticky{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0;padding:0;box-shadow:0 2px 12px #1720330a;backdrop-filter:none}
 .mc-layout header.sticky>div:first-child{width:100%;max-width:1152px;height:64px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 32px}
-.mc-layout :is(header.sticky,footer[aria-label="Site footer"]) a.group{display:flex;align-items:center;gap:10px;min-width:0}
+.mc-layout :is(header.sticky,footer[aria-label="Site footer"]) a.group{display:flex;align-items:center;gap:10px;min-width:0;padding:0;margin:0;border:0;background:transparent}
 .mc-layout a.group[href="/"]>div:first-child{display:flex;width:36px;height:36px;align-items:center;justify-content:center;background:linear-gradient(135deg,#4f46e5,#4338ca);border-radius:12px;color:white;flex:none}
 .mc-layout a.group[href="/"] svg,.mc-layout header.sticky svg.hi{width:20px;height:20px;display:block;flex:none}
 .mc-layout a.group[href="/"]>div:nth-child(2){display:flex;flex-direction:column}
@@ -44,7 +44,7 @@ body.mc-layout :is(input,button,textarea,select){font-family:inherit}
 .mc-layout footer[aria-label="Site footer"] nav a:hover{color:white;text-decoration:underline}
 .mc-layout footer[aria-label="Site footer"] p{font:400 12px/16px Inter,system-ui,sans-serif;color:#94a3b8;margin:20px 0 0}
 .mc-layout footer[aria-label="Site footer"] p:first-of-type{margin:12px 0 0;font-size:14px;line-height:1.625;max-width:576px}
-.mc-layout footer[aria-label="Site footer"] p:nth-of-type(2){margin-top:32px;padding-top:24px;border-top:1px solid #334155}
+.mc-layout footer[aria-label="Site footer"] p:nth-of-type(2){margin-top:32px;padding-top:24px;line-height:1.625;border-top:1px solid #334155}
 .mc-layout nav.mc-path,.mc-layout .mc-next{display:block;box-sizing:border-box;max-width:1152px;margin:0 auto;padding:18px 32px 0;color:#475569;font:400 13px/1.6 Inter,system-ui,sans-serif}
 .mc-layout nav.mc-path a,.mc-layout .mc-next a{color:#4338ca;font-weight:600;text-decoration:none}
 .mc-layout .mc-path span[aria-hidden]{padding:0 7px}
@@ -78,7 +78,7 @@ body.mc-layout :is(input,button,textarea,select){font-family:inherit}
 .mc-score .layout{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .mc-score .inputs,.mc-score .results{padding:28px}
 .mc-score .results{background:#f8fafc}
-.mc-score .group{margin:12px 0;padding:14px;background:#fff;border:1px solid #e2e8f0;border-radius:16px}
+.mc-score main .group{margin:12px 0;padding:14px;background:#fff;border:1px solid #e2e8f0;border-radius:16px}
 .mc-score .fields label{padding:10px;border-radius:12px;background:#f1f5f9;min-width:0}
 .mc-score .fields label[for^="c-"],.mc-score .fields label[for="qc"]{color:#065f46;background:#ecfdf5}
 .mc-score .fields label[for^="w-"],.mc-score .fields label[for="qw"]{color:#9f1239;background:#fff1f2}
@@ -93,6 +93,6 @@ body.mc-layout :is(input,button,textarea,select){font-family:inherit}
 .mc-score .actions button{border-radius:12px;min-height:46px}
 .mc-score .quick-summary{top:65px}
 .mc-layout .mc-path+main{scroll-margin-top:80px}
-@media(max-width:1023px){.mc-score .layout{display:block}.mc-score .inputs,.mc-score .results{padding:16px}.mc-layout.mc-score main{padding:24px 16px}.mc-score .banner{padding:16px}.mc-score .fields label{padding:8px}.mc-score .group{padding:10px}}
+@media(max-width:1023px){.mc-score .layout{display:block}.mc-score .inputs,.mc-score .results{padding:16px}.mc-layout.mc-score main{padding:24px 16px}.mc-score .banner{padding:16px}.mc-score .fields label{padding:8px}.mc-score main .group{padding:10px}}
 @media(max-width:380px){.mc-score .fields{grid-template-columns:1fr}}
 @media print{.mc-score .layout{display:block}.mc-score .workspace{box-shadow:none}}
