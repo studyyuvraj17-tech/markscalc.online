@@ -3,6 +3,19 @@
   const toggle = document.getElementById('mobile-menu-btn');
   const drawer = document.getElementById('mobile-menu');
   const categories = document.getElementById('categories-menu');
+  // Shared rank predictor navigation, on every page using this layout.
+  const rankPath = '/rajasthan-cet-rank-predictor';
+  function addRankLink(parent, before) {
+    if (!parent || parent.querySelector('a[href="' + rankPath + '"]')) return;
+    const link = document.createElement('a');
+    link.href = rankPath;
+    link.textContent = 'Rank predictors';
+    if (location.pathname.replace(/\.html$/, '').replace(/\/$/, '') === rankPath) link.setAttribute('aria-current', 'page');
+    parent.insertBefore(link, before || null);
+  }
+  addRankLink(drawer, drawer?.querySelector('a[href="/study-tools"]'));
+  const desktop = document.querySelector('.hub-nav');
+  addRankLink(desktop, desktop?.querySelector('a[href="/study-tools"]'));
   if (!toggle || !drawer || !categories) return;
 
   function setOpen(open) {
